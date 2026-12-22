@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KARAOKE DRINK</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #f3f5fa;
+      color: #222;
+    }
+    header {
+      background: #222b55;
+      color: white;
+      text-align: center;
+      padding: 24px 12px;
+    }
+    header h1 { margin: 0; font-size: 28px; }
+    header p { margin-bottom: 0; }
+    main { max-width: 850px; margin: auto; padding: 18px; }
+    .panel {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 14px;
+    }
+    .drink {
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .drink img {
+      width: 100%;
+      height: 115px;
+      object-fit: contain;
+    }
+    .drink h3 { margin: 8px 0; }
+    .drink p { margin: 5px; color: #666; }
+    .drink input {
+      width: 75px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 15px;
+      background: #3158d5;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #send { width: 100%; }
+    #message { text-align: center; font-weight: bold; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>KARAOKE DRINK</h1>
+  <p>飲みたいドリンクを選んで注文してください！</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>お名前</h2>
+    <input id="customerName" maxlength="20" placeholder="お名前を入力してください">
+  </section>
+
+  <h2>ドリンクメニュー</h2>
+  <section class="menu" id="menu"></section>
+
+  <section class="panel">
+    <h2>注文内容</h2>
+    <p id="summary">ドリンクを選択してください。</p>
+    <button id="send">注文を送信する</button>
+    <p id="message"></p>
+  </section>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
+    authDomain: "karaoke-drink-3eab2.firebaseapp.com",
+    projectId: "karaoke-drink-3eab2",
+    storageBucket: "karaoke-drink-3eab2.firebasestorage.app",
+    messagingSenderId: "913430779630",
+    appId: "1:913430779630:web:5d6a15eea6c62f8c7d85ff",
+    measurementId: "G-FB3MP95HNT"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const drinks = [
+    { name: "コーラ", image: "https://placehold.co/300x200?text=Cola" },
+    { name: "オレンジジュース", image: "https://placehold.co/300x200?text=Orange" },
+    { name: "カルピス", image: "https://placehold.co/300x200?text=Calpis" },
+    { name: "麦茶", image: "https://placehold.co/300x200?text=Tea" },
+    { name: "緑茶", image: "https://placehold.co/300x200?text=Green+Tea" },
+    { name: "水", image: "https://placehold.co/300x200?text=Water" },
+    { name: "サイダー", image: "https://placehold.co/300x200?text=Cider" },
+    { name: "ホットコーヒー", image: "https://placehold.co/300x200?text=Coffee" }
+  ];
+
+  const menu = document.getElementById("menu");
+  const summary = document.getElementById("summary");
+  const message = document.getElementById("message");
+
+  drinks.forEach((drink, index) => {
+    const card = document.createElement("div");
+    card.className = "drink";
+    card.innerHTML = `
+      <img src="${drink.image}" alt="${drink.name}">
+      <h3>${drink.name}</h3>
+      <p>数量</p>
+      <input type="number" min="0" max="20" value="0"
+        data-index="${index}" class="quantity">
+    `;
+    menu.appendChild(card);
+  });
+
+  function getItems() {
+    return drinks.map((drink, index) => {
+      const quantity = Number(
+        document.querySelector(`[data-index="${index}"]`).value
+      );
+      return { name: drink.name, quantity };
+    }).filter(item => item.quantity > 0);
+  }
+
+  function updateSummary() {
+    const items = getItems();
+    summary.textContent = items.length
+      ? items.map(item => `${item.name} × ${item.quantity}`).join("、")
+      : "ドリンクを選択してください。";
+  }
+
+  menu.addEventListener("input", updateSummary);
+
+  document.getElementById("send").addEventListener("click", async () => {
+    const name = document.getElementById("customerName").value.trim();
+    const items = getItems();
+
+    if (!name) {
+      message.textContent = "お名前を入力してください。";
+      return;
+    }
+    if (!items.length) {
+      message.textContent = "ドリンクを選択してください。";
+      return;
+    }
+    if (items.some(item => !Number.isInteger(item.quantity) ||
+      item.quantity < 1 || item.quantity > 20)) {
+      message.textContent = "数量は1～20で入力してください。";
+      return;
+    }
+
+    const button = document.getElementById("send");
+    button.disabled = true;
+    message.textContent = "送信中です…";
+
+    try {
+      await addDoc(collection(db, "orders"), {
+        name,
+        items,
+        status: "未対応",
+        createdAt: serverTimestamp()
+      });
+      message.textContent = "注文を送信しました！";
+      document.getElementById("customerName").value = "";
+      document.querySelectorAll(".quantity").forEach(input => {
+        input.value = 0;
+      });
+      updateSummary();
+    } catch (error) {
+      console.error(error);
+      message.textContent = "送信できませんでした。通信を確認してください。";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

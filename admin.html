@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KARAOKE DRINK 管理画面</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f1f3f8;
+  color: #222;
+  font-family: sans-serif;
+}
+header {
+  background: #222b55;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+main { max-width: 900px; margin: auto; padding: 18px; }
+.panel, .order {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 7px #0001;
+}
+input, select, button {
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 8px;
+}
+input {
+  width: 100%;
+  border: 1px solid #bbb;
+  margin: 7px 0;
+}
+button {
+  border: 0;
+  background: #3158d5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#loginButton { width: 100%; margin-top: 10px; }
+#logoutButton { background: #666; }
+.order h3 { margin-top: 0; }
+.order select { border: 1px solid #bbb; }
+.status {
+  display: inline-block;
+  background: #e9edff;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.hidden { display: none; }
+.muted { color: #666; }
+#message { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>KARAOKE DRINK</h1>
+  <p>管理者専用 注文管理画面</p>
+</header>
+
+<main>
+  <section class="panel" id="loginPanel">
+    <h2>管理者ログイン</h2>
+    <input id="email" type="email" placeholder="メールアドレス">
+    <input id="password" type="password" placeholder="パスワード">
+    <button id="loginButton">ログイン</button>
+    <p id="loginMessage"></p>
+  </section>
+
+  <section id="adminPanel" class="hidden">
+    <div class="panel">
+      <h2>注文一覧</h2>
+      <p id="adminEmail" class="muted"></p>
+      <p id="orderCount">注文を読み込み中...</p>
+      <button id="logoutButton">ログアウト</button>
+    </div>
+    <div id="orders"></div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot,
+  updateDoc,
+  doc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
+  authDomain: "karaoke-drink-3eab2.firebaseapp.com",
+  projectId: "karaoke-drink-3eab2",
+  storageBucket: "karaoke-drink-3eab2.firebasestorage.app",
+  messagingSenderId: "913430779630",
+  appId: "1:913430779630:web:5d6a15eea6c62f8c7d85ff",
+  measurementId: "G-FB3MP95HNT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const adminUIDs = [
+  "zbKCwOhDpUfm9Vre8Z8ytLU2Ke42",
+  "T4XG1BS0J7fLo8sR2kLTQMSlJ9w2"
+];
+
+const loginPanel = document.getElementById("loginPanel");
+const adminPanel = document.getElementById("adminPanel");
+const loginMessage = document.getElementById("loginMessage");
+const ordersArea = document.getElementById("orders");
+const orderCount = document.getElementById("orderCount");
+
+let stopListening = null;
+
+document.getElementById("loginButton").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    loginMessage.textContent = "メールアドレスとパスワードを入力してください。";
+    return;
+  }
+
+  loginMessage.textContent = "ログイン中です...";
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    loginMessage.textContent = "ログインできませんでした。入力内容を確認してください。";
+    console.error(error);
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  if (stopListening) {
+    stopListening();
+    stopListening = null;
+  }
+
+  if (!user) {
+    loginPanel.classList.remove("hidden");
+    adminPanel.classList.add("hidden");
+    return;
+  }
+
+  if (!adminUIDs.includes(user.uid)) {
+    alert("このアカウントには管理者権限がありません。");
+    signOut(auth);
+    return;
+  }
+
+  loginPanel.classList.add("hidden");
+  adminPanel.classList.remove("hidden");
+  document.getElementById("adminEmail").textContent =
+    "ログイン中：" + user.email;
+
+  stopListening = onSnapshot(collection(db, "orders"), snapshot => {
+    const orders = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    orders.sort((a, b) => {
+      const aTime = a.createdAt?.toMillis?.() || 0;
+      const bTime = b.createdAt?.toMillis?.() || 0;
+      return bTime - aTime;
+    });
+
+    orderCount.textContent = "注文数：" + orders.length + "件";
+    ordersArea.replaceChildren();
+
+    if (orders.length === 0) {
+      ordersArea.textContent = "まだ注文はありません。";
+      return;
+    }
+
+    orders.forEach((order, index) => {
+      const card = document.createElement("section");
+      card.className = "order";
+
+      const title = document.createElement("h3");
+      title.textContent = "注文 " + (index + 1);
+
+      const number = document.createElement("p");
+      number.className = "muted";
+      number.textContent = "注文ID：" + order.id.slice(0, 8);
+
+      const customer = document.createElement("p");
+      customer.textContent = "お名前：" + (order.name || "未入力");
+
+      const itemTitle = document.createElement("strong");
+      itemTitle.textContent = "注文内容";
+
+      const itemList = document.createElement("p");
+      const items = Array.isArray(order.items) ? order.items : [];
+      itemList.textContent = items.map(item =>
+        item.name + " × " + item.quantity
+      ).join("、");
+
+      const time = document.createElement("p");
+      time.className = "muted";
+      time.textContent = order.createdAt?.toDate
+        ? "注文日時：" + order.createdAt.toDate().toLocaleString("ja-JP")
+        : "注文日時：記録中";
+
+      const statusLabel = document.createElement("p");
+      statusLabel.textContent = "注文状況";
+
+      const select = document.createElement("select");
+      ["未対応", "準備中", "提供済み"].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+      });
+
+      select.value = ["未対応", "準備中", "提供済み"].includes(order.status)
+        ? order.status : "未対応";
+
+      select.addEventListener("change", async () => {
+        select.disabled = true;
+        try {
+          await updateDoc(doc(db, "orders", order.id), {
+            status: select.value
+          });
+        } catch (error) {
+          alert("状態を変更できませんでした。");
+          console.error(error);
+        } finally {
+          select.disabled = false;
+        }
+      });
+
+      card.append(
+        title, number, customer, itemTitle,
+        itemList, time, statusLabel, select
+      );
+      ordersArea.appendChild(card);
+    });
+  }, error => {
+    orderCount.textContent = "注文を読み込めませんでした。";
+    console.error(error);
+  });
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await signOut(auth);
+});
+</script>
+</body>
+</html>
