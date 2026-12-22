@@ -2,271 +2,699 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KARAOKE DRINK 管理画面</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f1f3f8;
-  color: #222;
-  font-family: sans-serif;
-}
-header {
-  background: #222b55;
-  color: white;
-  padding: 22px;
-  text-align: center;
-}
-header h1 { margin: 0; }
-main { max-width: 900px; margin: auto; padding: 18px; }
-.panel, .order {
-  background: white;
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 7px #0001;
-}
-input, select, button {
-  font-size: 16px;
-  padding: 12px;
-  border-radius: 8px;
-}
-input {
-  width: 100%;
-  border: 1px solid #bbb;
-  margin: 7px 0;
-}
-button {
-  border: 0;
-  background: #3158d5;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-#loginButton { width: 100%; margin-top: 10px; }
-#logoutButton { background: #666; }
-.order h3 { margin-top: 0; }
-.order select { border: 1px solid #bbb; }
-.status {
-  display: inline-block;
-  background: #e9edff;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 13px;
-}
-.hidden { display: none; }
-.muted { color: #666; }
-#message { white-space: pre-wrap; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17243b">
+  <title>KARAOKE DRINK - 管理画面</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f5f6f8;
+      color: #202b3c;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Noto Sans JP", sans-serif;
+    }
+
+    header {
+      background: #17243b;
+      color: white;
+      padding: 23px 20px;
+    }
+
+    .header-inner, main {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .logo {
+      color: #b9c5d8;
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-bottom: 7px;
+    }
+
+    header h1 {
+      font-size: 23px;
+      margin: 0;
+    }
+
+    header p {
+      color: #cbd3df;
+      font-size: 13px;
+      margin: 7px 0 0;
+    }
+
+    main {
+      padding: 25px 16px 50px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e6e9ef;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce1e9;
+      border-radius: 9px;
+      font-size: 15px;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #6d63d9;
+      box-shadow: 0 0 0 3px #6d63d91a;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .primary {
+      background: #17243b;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .primary:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .logout {
+      background: transparent;
+      color: white;
+      border: 1px solid #8290a6;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .login-area {
+      max-width: 430px;
+      margin: 35px auto;
+    }
+
+    .error {
+      color: #c03945;
+      font-size: 13px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+
+    #dashboard { display: none; }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dashboard-top h2 {
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid #e6e9ef;
+      border-radius: 13px;
+      padding: 17px;
+    }
+
+    .stat-label {
+      color: #778397;
+      font-size: 12px;
+    }
+
+    .stat-number {
+      font-size: 27px;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .filter {
+      border: 1px solid #dce1e9;
+      background: white;
+      color: #526075;
+      border-radius: 20px;
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+
+    .filter.active {
+      background: #17243b;
+      color: white;
+      border-color: #17243b;
+    }
+
+    .order-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .order-card {
+      background: white;
+      border: 1px solid #e6e9ef;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .customer {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .order-time {
+      color: #8993a3;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .status {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-new {
+      background: #fff1df;
+      color: #a75a0b;
+    }
+
+    .status-preparing {
+      background: #e9efff;
+      color: #3557a0;
+    }
+
+    .status-done {
+      background: #e4f5eb;
+      color: #28764a;
+    }
+
+    .items {
+      background: #f7f8fa;
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 14px;
+    }
+
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-button {
+      border: 1px solid #dce1e9;
+      background: white;
+      color: #26344a;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .status-button.selected {
+      background: #17243b;
+      color: white;
+      border-color: #17243b;
+    }
+
+    .empty {
+      text-align: center;
+      color: #8993a3;
+      padding: 40px 15px;
+      background: white;
+      border: 1px solid #e6e9ef;
+      border-radius: 14px;
+    }
+
+    .loading {
+      color: #778397;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 180px;
+      margin: 0;
+    }
+
+    @media (max-width: 520px) {
+      .stats { gap: 7px; }
+      .stat { padding: 12px; }
+      .stat-number { font-size: 23px; }
+      .stat-label { font-size: 11px; }
+      .panel { padding: 17px; }
+      .dashboard-top { align-items: flex-start; }
+    }
+  </style>
 </head>
+
 <body>
+
 <header>
-  <h1>KARAOKE DRINK</h1>
-  <p>管理者専用 注文管理画面</p>
+  <div class="header-inner">
+    <div class="logo">KARAOKE SERVICE</div>
+    <h1>KARAOKE DRINK</h1>
+    <p>注文管理ダッシュボード</p>
+  </div>
 </header>
 
 <main>
-  <section class="panel" id="loginPanel">
+
+  <section id="loginArea" class="login-area panel">
     <h2>管理者ログイン</h2>
-    <input id="email" type="email" placeholder="メールアドレス">
-    <input id="password" type="password" placeholder="パスワード">
-    <button id="loginButton">ログイン</button>
-    <p id="loginMessage"></p>
+
+    <form id="loginForm">
+      <label for="email">メールアドレス</label>
+      <input id="email" type="email"
+        placeholder="メールアドレス" required>
+
+      <label for="password">パスワード</label>
+      <input id="password" type="password"
+        placeholder="パスワード" required>
+
+      <button class="primary" id="loginButton"
+        type="submit" style="width:100%;">
+        ログイン
+      </button>
+    </form>
+
+    <div id="loginError" class="error"></div>
   </section>
 
-  <section id="adminPanel" class="hidden">
+  <section id="dashboard">
+
+    <div class="dashboard-top">
+      <div>
+        <h2>注文管理</h2>
+        <div style="font-size:12px;color:#8993a3;margin-top:5px;">
+          注文状況は自動更新されます。
+        </div>
+      </div>
+      <button class="logout" id="logoutButton">
+        ログアウト
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">未対応</div>
+        <div class="stat-number" id="newCount">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">準備中</div>
+        <div class="stat-number" id="preparingCount">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">提供済み</div>
+        <div class="stat-number" id="doneCount">0</div>
+      </div>
+    </div>
+
     <div class="panel">
       <h2>注文一覧</h2>
-      <p id="adminEmail" class="muted"></p>
-      <p id="orderCount">注文を読み込み中...</p>
-      <button id="logoutButton">ログアウト</button>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search"
+          placeholder="お名前・ドリンク名で検索">
+      </div>
+
+      <div class="filters" style="margin-top:15px;">
+        <button class="filter active" data-filter="すべて">
+          すべて
+        </button>
+        <button class="filter" data-filter="未対応">
+          未対応
+        </button>
+        <button class="filter" data-filter="準備中">
+          準備中
+        </button>
+        <button class="filter" data-filter="提供済み">
+          提供済み
+        </button>
+      </div>
+
+      <div id="orderList" class="order-list">
+        <div class="loading">注文を読み込んでいます...</div>
+      </div>
     </div>
-    <div id="orders"></div>
+
   </section>
+
 </main>
 
 <script type="module">
-import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-import {
-  getFirestore,
-  collection,
-  onSnapshot,
-  updateDoc,
-  doc
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import {
+    getFirestore,
+    collection,
+    onSnapshot,
+    doc,
+    updateDoc,
+    query,
+    orderBy
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
-  authDomain: "karaoke-drink-3eab2.firebaseapp.com",
-  projectId: "karaoke-drink-3eab2",
-  storageBucket: "karaoke-drink-3eab2.firebasestorage.app",
-  messagingSenderId: "913430779630",
-  appId: "1:913430779630:web:5d6a15eea6c62f8c7d85ff",
-  measurementId: "G-FB3MP95HNT"
-};
+  const firebaseConfig = {
+    apiKey: "AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
+    authDomain: "karaoke-drink-3eab2.firebaseapp.com",
+    projectId: "karaoke-drink-3eab2",
+    storageBucket: "karaoke-drink-3eab2.firebasestorage.app",
+    messagingSenderId: "913430779630",
+    appId: "1:913430779630:web:5d6a15eea6c62f8c7d85ff",
+    measurementId: "G-FB3MP95HNT"
+  };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-const adminUIDs = [
-  "zbKCwOhDpUfm9Vre8Z8ytLU2Ke42",
-  "T4XG1BS0J7fLo8sR2kLTQMSlJ9w2"
-];
+  const ADMIN_UIDS = [
+    "zbKCwOhDpUfm9Vre8Z8ytLU2Ke42",
+    "T4XG1BS0J7fLo8sR2kLTQMSlJ9w2"
+  ];
 
-const loginPanel = document.getElementById("loginPanel");
-const adminPanel = document.getElementById("adminPanel");
-const loginMessage = document.getElementById("loginMessage");
-const ordersArea = document.getElementById("orders");
-const orderCount = document.getElementById("orderCount");
+  let orders = [];
+  let currentFilter = "すべて";
+  let unsubscribeOrders = null;
 
-let stopListening = null;
+  const loginArea = document.getElementById("loginArea");
+  const dashboard = document.getElementById("dashboard");
+  const loginError = document.getElementById("loginError");
+  const orderList = document.getElementById("orderList");
 
-document.getElementById("loginButton").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  document.getElementById("loginForm")
+    .addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-  if (!email || !password) {
-    loginMessage.textContent = "メールアドレスとパスワードを入力してください。";
-    return;
-  }
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const button = document.getElementById("loginButton");
 
-  loginMessage.textContent = "ログイン中です...";
+      button.disabled = true;
+      button.textContent = "ログイン中...";
+      loginError.textContent = "";
 
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch (error) {
-    loginMessage.textContent = "ログインできませんでした。入力内容を確認してください。";
-    console.error(error);
-  }
-});
-
-onAuthStateChanged(auth, user => {
-  if (stopListening) {
-    stopListening();
-    stopListening = null;
-  }
-
-  if (!user) {
-    loginPanel.classList.remove("hidden");
-    adminPanel.classList.add("hidden");
-    return;
-  }
-
-  if (!adminUIDs.includes(user.uid)) {
-    alert("このアカウントには管理者権限がありません。");
-    signOut(auth);
-    return;
-  }
-
-  loginPanel.classList.add("hidden");
-  adminPanel.classList.remove("hidden");
-  document.getElementById("adminEmail").textContent =
-    "ログイン中：" + user.email;
-
-  stopListening = onSnapshot(collection(db, "orders"), snapshot => {
-    const orders = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    orders.sort((a, b) => {
-      const aTime = a.createdAt?.toMillis?.() || 0;
-      const bTime = b.createdAt?.toMillis?.() || 0;
-      return bTime - aTime;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (error) {
+        console.error(error);
+        loginError.textContent =
+          "ログインできませんでした。メールアドレスとパスワードを確認してください。";
+      } finally {
+        button.disabled = false;
+        button.textContent = "ログイン";
+      }
     });
 
-    orderCount.textContent = "注文数：" + orders.length + "件";
-    ordersArea.replaceChildren();
+  document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+      await signOut(auth);
+    });
 
-    if (orders.length === 0) {
-      ordersArea.textContent = "まだ注文はありません。";
+  onAuthStateChanged(auth, (user) => {
+    if (unsubscribeOrders) {
+      unsubscribeOrders();
+      unsubscribeOrders = null;
+    }
+
+    if (user && ADMIN_UIDS.includes(user.uid)) {
+      loginArea.style.display = "none";
+      dashboard.style.display = "block";
+      loginError.textContent = "";
+      startOrders();
+    } else {
+      dashboard.style.display = "none";
+      loginArea.style.display = "block";
+
+      if (user) {
+        loginError.textContent =
+          "このアカウントには管理者権限がありません。";
+        signOut(auth);
+      }
+    }
+  });
+
+  function startOrders() {
+    orderList.innerHTML =
+      '<div class="loading">注文を読み込んでいます...</div>';
+
+    const ordersQuery = query(
+      collection(db, "orders"),
+      orderBy("createdAt", "desc")
+    );
+
+    unsubscribeOrders = onSnapshot(
+      ordersQuery,
+      (snapshot) => {
+        orders = snapshot.docs.map((orderDoc) => ({
+          id: orderDoc.id,
+          ...orderDoc.data()
+        }));
+
+        updateStats();
+        renderOrders();
+      },
+      (error) => {
+        console.error(error);
+        orderList.textContent =
+          "注文を読み込めませんでした。権限や通信状況を確認してください。";
+      }
+    );
+  }
+
+  function updateStats() {
+    document.getElementById("newCount").textContent =
+      orders.filter(order => order.status === "未対応").length;
+
+    document.getElementById("preparingCount").textContent =
+      orders.filter(order => order.status === "準備中").length;
+
+    document.getElementById("doneCount").textContent =
+      orders.filter(order => order.status === "提供済み").length;
+  }
+
+  function renderOrders() {
+    const keyword = document.getElementById("searchInput")
+      .value.trim().toLowerCase();
+
+    const filtered = orders.filter(order => {
+      const matchesStatus =
+        currentFilter === "すべて" ||
+        order.status === currentFilter;
+
+      const itemNames = (order.items || [])
+        .map(item => item.name || "")
+        .join(" ");
+
+      const matchesSearch =
+        (order.name || "").toLowerCase().includes(keyword) ||
+        itemNames.toLowerCase().includes(keyword);
+
+      return matchesStatus && matchesSearch;
+    });
+
+    orderList.replaceChildren();
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "該当する注文はありません。";
+      orderList.appendChild(empty);
       return;
     }
 
-    orders.forEach((order, index) => {
-      const card = document.createElement("section");
-      card.className = "order";
+    filtered.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "order-card";
 
-      const title = document.createElement("h3");
-      title.textContent = "注文 " + (index + 1);
+      const head = document.createElement("div");
+      head.className = "order-head";
 
-      const number = document.createElement("p");
-      number.className = "muted";
-      number.textContent = "注文ID：" + order.id.slice(0, 8);
+      const customerArea = document.createElement("div");
 
-      const customer = document.createElement("p");
-      customer.textContent = "お名前：" + (order.name || "未入力");
+      const customer = document.createElement("div");
+      customer.className = "customer";
+      customer.textContent = order.name || "名前なし";
 
-      const itemTitle = document.createElement("strong");
-      itemTitle.textContent = "注文内容";
+      const time = document.createElement("div");
+      time.className = "order-time";
 
-      const itemList = document.createElement("p");
-      const items = Array.isArray(order.items) ? order.items : [];
-      itemList.textContent = items.map(item =>
-        item.name + " × " + item.quantity
-      ).join("、");
+      const date = order.createdAt?.toDate
+        ? order.createdAt.toDate()
+        : null;
 
-      const time = document.createElement("p");
-      time.className = "muted";
-      time.textContent = order.createdAt?.toDate
-        ? "注文日時：" + order.createdAt.toDate().toLocaleString("ja-JP")
-        : "注文日時：記録中";
+      time.textContent = date
+        ? date.toLocaleString("ja-JP")
+        : "日時不明";
 
-      const statusLabel = document.createElement("p");
-      statusLabel.textContent = "注文状況";
+      customerArea.append(customer, time);
 
-      const select = document.createElement("select");
-      ["未対応", "準備中", "提供済み"].forEach(status => {
-        const option = document.createElement("option");
-        option.value = status;
-        option.textContent = status;
-        select.appendChild(option);
+      const status = document.createElement("span");
+      status.className = "status";
+
+      if (order.status === "未対応") {
+        status.classList.add("status-new");
+      } else if (order.status === "準備中") {
+        status.classList.add("status-preparing");
+      } else {
+        status.classList.add("status-done");
+      }
+
+      status.textContent = order.status || "状態不明";
+      head.append(customerArea, status);
+
+      const itemsArea = document.createElement("div");
+      itemsArea.className = "items";
+
+      (order.items || []).forEach(item => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+
+        const name = document.createElement("span");
+        name.textContent = item.name || "商品名なし";
+
+        const quantity = document.createElement("strong");
+        quantity.textContent = (item.quantity || 0) + " 杯";
+
+        row.append(name, quantity);
+        itemsArea.appendChild(row);
       });
 
-      select.value = ["未対応", "準備中", "提供済み"].includes(order.status)
-        ? order.status : "未対応";
+      const actions = document.createElement("div");
+      actions.className = "order-actions";
 
-      select.addEventListener("change", async () => {
-        select.disabled = true;
-        try {
-          await updateDoc(doc(db, "orders", order.id), {
-            status: select.value
-          });
-        } catch (error) {
-          alert("状態を変更できませんでした。");
-          console.error(error);
-        } finally {
-          select.disabled = false;
+      ["未対応", "準備中", "提供済み"].forEach(newStatus => {
+        const button = document.createElement("button");
+        button.className = "status-button";
+
+        if (order.status === newStatus) {
+          button.classList.add("selected");
         }
+
+        button.textContent = newStatus;
+        button.disabled = order.status === newStatus;
+
+        button.addEventListener("click", () => {
+          changeStatus(order.id, newStatus, button);
+        });
+
+        actions.appendChild(button);
       });
 
-      card.append(
-        title, number, customer, itemTitle,
-        itemList, time, statusLabel, select
-      );
-      ordersArea.appendChild(card);
+      card.append(head, itemsArea, actions);
+      orderList.appendChild(card);
     });
-  }, error => {
-    orderCount.textContent = "注文を読み込めませんでした。";
-    console.error(error);
-  });
-});
+  }
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  await signOut(auth);
-});
+  async function changeStatus(orderId, newStatus, button) {
+    button.disabled = true;
+
+    try {
+      await updateDoc(doc(db, "orders", orderId), {
+        status: newStatus
+      });
+    } catch (error) {
+      console.error(error);
+      alert("注文状態を変更できませんでした。");
+      button.disabled = false;
+    }
+  }
+
+  document.getElementById("searchInput")
+    .addEventListener("input", renderOrders);
+
+  document.querySelectorAll(".filter")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+
+        document.querySelectorAll(".filter")
+          .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+        renderOrders();
+      });
+    });
 </script>
+
 </body>
 </html>

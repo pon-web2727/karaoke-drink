@@ -3,103 +3,361 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17243b">
   <title>KARAOKE DRINK</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: sans-serif;
-      background: #f3f5fa;
-      color: #222;
+      background: #f5f6f8;
+      color: #202b3c;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Noto Sans JP", sans-serif;
     }
+
     header {
-      background: #222b55;
+      background: #17243b;
       color: white;
-      text-align: center;
-      padding: 24px 12px;
+      padding: 25px 20px;
     }
-    header h1 { margin: 0; font-size: 28px; }
-    header p { margin-bottom: 0; }
-    main { max-width: 850px; margin: auto; padding: 18px; }
-    .panel {
-      background: white;
-      border-radius: 14px;
-      padding: 18px;
+
+    .header-inner {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .logo {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #b9c5d8;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 25px;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: #cbd3df;
+      font-size: 13px;
+      margin: 8px 0 0;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 0 16px 130px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 28px 0 15px;
+    }
+
+    .section-description {
+      color: #778397;
+      font-size: 13px;
+      margin-top: -8px;
       margin-bottom: 18px;
     }
+
+    .name-box,
+    .menu-card,
+    .cart-box {
+      background: white;
+      border: 1px solid #e6e9ef;
+      border-radius: 15px;
+    }
+
+    .name-box {
+      padding: 18px;
+    }
+
+    .name-box label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
     input {
       width: 100%;
+      border: 1px solid #dce1e9;
+      border-radius: 9px;
       padding: 13px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
       font-size: 16px;
+      outline: none;
     }
+
+    input:focus {
+      border-color: #6d63d9;
+      box-shadow: 0 0 0 3px #6d63d91a;
+    }
+
     .menu {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
     }
-    .drink {
-      background: white;
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      box-shadow: 0 2px 8px #0001;
+
+    .menu-card {
+      padding: 16px;
+      min-width: 0;
     }
-    .drink img {
-      width: 100%;
-      height: 115px;
-      object-fit: contain;
-    }
-    .drink h3 { margin: 8px 0; }
-    .drink p { margin: 5px; color: #666; }
-    .drink input {
-      width: 75px;
-      text-align: center;
-      margin-top: 8px;
-    }
-    button {
-      border: 0;
+
+    .drink-icon {
+      height: 85px;
       border-radius: 10px;
-      padding: 15px;
-      background: #3158d5;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
+      background: #f0f1f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      margin-bottom: 13px;
+    }
+
+    .drink-name {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 13px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quantity button {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 9px;
+      background: #edf0f6;
+      color: #17243b;
+      font-size: 21px;
       cursor: pointer;
     }
-    #send { width: 100%; }
-    #message { text-align: center; font-weight: bold; }
+
+    .quantity button:active {
+      background: #dfe3ed;
+    }
+
+    .quantity span {
+      font-weight: 700;
+      font-size: 17px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #e6e9ef;
+      padding: 13px 16px;
+      box-shadow: 0 -4px 20px #17243b0d;
+    }
+
+    .bottom-inner {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .cart-summary {
+      font-size: 13px;
+      color: #778397;
+    }
+
+    .cart-summary strong {
+      display: block;
+      font-size: 22px;
+      color: #17243b;
+    }
+
+    .primary-button {
+      border: 0;
+      border-radius: 10px;
+      background: #17243b;
+      color: white;
+      padding: 15px 23px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-button:disabled {
+      background: #aeb6c3;
+      cursor: not-allowed;
+    }
+
+    .cart-box {
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #edf0f4;
+      font-size: 14px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: #10182799;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 17px;
+      width: 100%;
+      max-width: 420px;
+      padding: 23px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .secondary-button {
+      flex: 1;
+      border: 1px solid #dce1e9;
+      background: white;
+      color: #17243b;
+      border-radius: 10px;
+      padding: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-buttons .primary-button {
+      flex: 1;
+    }
+
+    .message {
+      text-align: center;
+      padding: 35px 15px;
+      background: white;
+      border-radius: 15px;
+      display: none;
+    }
+
+    .message h2 {
+      color: #263b65;
+    }
+
+    @media (min-width: 650px) {
+      .menu {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
   </style>
 </head>
+
 <body>
+
 <header>
-  <h1>KARAOKE DRINK</h1>
-  <p>飲みたいドリンクを選んで注文してください！</p>
+  <div class="header-inner">
+    <div class="logo">KARAOKE SERVICE</div>
+    <h1>KARAOKE DRINK</h1>
+    <p>お好きなドリンクをご注文ください。</p>
+  </div>
 </header>
 
-<main>
-  <section class="panel">
-    <h2>お名前</h2>
-    <input id="customerName" maxlength="20" placeholder="お名前を入力してください">
-  </section>
+<main id="mainContent">
 
-  <h2>ドリンクメニュー</h2>
-  <section class="menu" id="menu"></section>
+  <div class="section-title">お名前</div>
+  <div class="name-box">
+    <label for="customerName">注文する方のお名前</label>
+    <input id="customerName" type="text"
+      maxlength="20" placeholder="お名前を入力してください">
+  </div>
 
-  <section class="panel">
-    <h2>注文内容</h2>
-    <p id="summary">ドリンクを選択してください。</p>
-    <button id="send">注文を送信する</button>
-    <p id="message"></p>
-  </section>
+  <div class="section-title">ドリンクメニュー</div>
+  <p class="section-description">
+    ご希望のドリンクを選び、数量を指定してください。
+  </p>
+
+  <div class="menu" id="menu"></div>
+
 </main>
 
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <div class="cart-summary">
+      合計注文数
+      <strong><span id="totalCount">0</span> 杯</strong>
+    </div>
+    <button class="primary-button" id="confirmButton"
+      onclick="openConfirmation()" disabled>
+      注文内容を確認
+    </button>
+  </div>
+</div>
+
+<div class="modal" id="confirmationModal">
+  <div class="modal-content">
+    <h2>注文内容の確認</h2>
+    <p id="confirmName"></p>
+    <div id="confirmItems"></div>
+    <p id="confirmTotal"
+      style="font-weight:700;margin-top:18px;"></p>
+    <div class="modal-buttons">
+      <button class="secondary-button"
+        onclick="closeConfirmation()">戻る</button>
+      <button class="primary-button" id="sendButton"
+        onclick="sendOrder()">注文する</button>
+    </div>
+  </div>
+</div>
+
+<div class="message" id="successMessage">
+  <h2>ご注文ありがとうございます</h2>
+  <p>注文を受け付けました。</p>
+  <p>スタッフが確認いたします。</p>
+</div>
+
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
   import {
-    getFirestore, collection, addDoc, serverTimestamp
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
   } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -116,93 +374,164 @@
   const db = getFirestore(app);
 
   const drinks = [
-    { name: "コーラ", image: "https://placehold.co/300x200?text=Cola" },
-    { name: "オレンジジュース", image: "https://placehold.co/300x200?text=Orange" },
-    { name: "カルピス", image: "https://placehold.co/300x200?text=Calpis" },
-    { name: "麦茶", image: "https://placehold.co/300x200?text=Tea" },
-    { name: "緑茶", image: "https://placehold.co/300x200?text=Green+Tea" },
-    { name: "水", image: "https://placehold.co/300x200?text=Water" },
-    { name: "サイダー", image: "https://placehold.co/300x200?text=Cider" },
-    { name: "ホットコーヒー", image: "https://placehold.co/300x200?text=Coffee" }
+    { name: "コーラ", icon: "🥤" },
+    { name: "オレンジジュース", icon: "🍊" },
+    { name: "カルピス", icon: "🥛" },
+    { name: "麦茶", icon: "🍵" },
+    { name: "緑茶", icon: "🍃" },
+    { name: "水", icon: "💧" },
+    { name: "サイダー", icon: "🫧" },
+    { name: "ホットコーヒー", icon: "☕" }
   ];
 
+  const quantities = drinks.map(() => 0);
+
   const menu = document.getElementById("menu");
-  const summary = document.getElementById("summary");
-  const message = document.getElementById("message");
 
   drinks.forEach((drink, index) => {
     const card = document.createElement("div");
-    card.className = "drink";
+    card.className = "menu-card";
+
     card.innerHTML = `
-      <img src="${drink.image}" alt="${drink.name}">
-      <h3>${drink.name}</h3>
-      <p>数量</p>
-      <input type="number" min="0" max="20" value="0"
-        data-index="${index}" class="quantity">
+      <div class="drink-icon">${drink.icon}</div>
+      <div class="drink-name">${drink.name}</div>
+      <div class="quantity">
+        <button type="button" aria-label="${drink.name}を1杯減らす">−</button>
+        <span id="quantity-${index}">0</span>
+        <button type="button" aria-label="${drink.name}を1杯増やす">＋</button>
+      </div>
     `;
+
+    const buttons = card.querySelectorAll("button");
+
+    buttons[0].addEventListener("click", () => {
+      changeQuantity(index, -1);
+    });
+
+    buttons[1].addEventListener("click", () => {
+      changeQuantity(index, 1);
+    });
+
     menu.appendChild(card);
   });
 
-  function getItems() {
-    return drinks.map((drink, index) => {
-      const quantity = Number(
-        document.querySelector(`[data-index="${index}"]`).value
-      );
-      return { name: drink.name, quantity };
-    }).filter(item => item.quantity > 0);
+  function changeQuantity(index, amount) {
+    quantities[index] = Math.max(
+      0,
+      Math.min(20, quantities[index] + amount)
+    );
+
+    document.getElementById(`quantity-${index}`).textContent =
+      quantities[index];
+
+    updateTotal();
   }
 
-  function updateSummary() {
-    const items = getItems();
-    summary.textContent = items.length
-      ? items.map(item => `${item.name} × ${item.quantity}`).join("、")
-      : "ドリンクを選択してください。";
+  function updateTotal() {
+    const total = quantities.reduce((sum, value) => sum + value, 0);
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("confirmButton").disabled = total === 0;
   }
 
-  menu.addEventListener("input", updateSummary);
-
-  document.getElementById("send").addEventListener("click", async () => {
-    const name = document.getElementById("customerName").value.trim();
-    const items = getItems();
+  window.openConfirmation = function() {
+    const name = document.getElementById("customerName")
+      .value.trim();
 
     if (!name) {
-      message.textContent = "お名前を入力してください。";
-      return;
-    }
-    if (!items.length) {
-      message.textContent = "ドリンクを選択してください。";
-      return;
-    }
-    if (items.some(item => !Number.isInteger(item.quantity) ||
-      item.quantity < 1 || item.quantity > 20)) {
-      message.textContent = "数量は1～20で入力してください。";
+      alert("お名前を入力してください。");
+      document.getElementById("customerName").focus();
       return;
     }
 
-    const button = document.getElementById("send");
-    button.disabled = true;
-    message.textContent = "送信中です…";
+    const items = drinks
+      .map((drink, index) => ({
+        name: drink.name,
+        quantity: quantities[index]
+      }))
+      .filter(item => item.quantity > 0);
+
+    if (items.length === 0) {
+      alert("ドリンクを選んでください。");
+      return;
+    }
+
+    document.getElementById("confirmName").textContent =
+      "お名前：" + name;
+
+    document.getElementById("confirmItems").innerHTML =
+      items.map(item => `
+        <div class="cart-item">
+          <span>${item.name}</span>
+          <strong>${item.quantity} 杯</strong>
+        </div>
+      `).join("");
+
+    const total = items.reduce(
+      (sum, item) => sum + item.quantity, 0
+    );
+
+    document.getElementById("confirmTotal").textContent =
+      "合計 " + total + " 杯";
+
+    document.getElementById("confirmationModal").style.display =
+      "flex";
+  };
+
+  window.closeConfirmation = function() {
+    document.getElementById("confirmationModal").style.display =
+      "none";
+  };
+
+  window.sendOrder = async function() {
+    const name = document.getElementById("customerName")
+      .value.trim();
+
+    const items = drinks
+      .map((drink, index) => ({
+        name: drink.name,
+        quantity: quantities[index]
+      }))
+      .filter(item => item.quantity > 0);
+
+    if (!name || items.length === 0) {
+      alert("お名前とドリンクを確認してください。");
+      return;
+    }
+
+    const sendButton = document.getElementById("sendButton");
+    sendButton.disabled = true;
+    sendButton.textContent = "送信中...";
 
     try {
       await addDoc(collection(db, "orders"), {
-        name,
-        items,
+        name: name,
+        items: items,
         status: "未対応",
         createdAt: serverTimestamp()
       });
-      message.textContent = "注文を送信しました！";
-      document.getElementById("customerName").value = "";
-      document.querySelectorAll(".quantity").forEach(input => {
-        input.value = 0;
-      });
-      updateSummary();
+
+      document.getElementById("confirmationModal").style.display =
+        "none";
+
+      document.getElementById("mainContent").style.display =
+        "none";
+
+      document.getElementById("bottomBar").style.display =
+        "none";
+
+      document.getElementById("successMessage").style.display =
+        "block";
+
     } catch (error) {
       console.error(error);
-      message.textContent = "送信できませんでした。通信を確認してください。";
-    } finally {
-      button.disabled = false;
+      alert("注文を送信できませんでした。通信状況を確認して、もう一度お試しください。");
+
+      sendButton.disabled = false;
+      sendButton.textContent = "注文する";
     }
-  });
+  };
 </script>
+
 </body>
 </html>
