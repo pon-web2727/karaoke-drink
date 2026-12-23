@@ -10,125 +10,172 @@
 <style>
 :root{
   --navy:#17243b;
-  --navy2:#243957;
-  --purple:#7565d8;
+  --navy2:#263d5e;
+  --purple:#7668df;
   --purple-light:#f0edff;
   --bg:#f3f5f9;
   --white:#fff;
   --text:#202b3c;
-  --muted:#778397;
-  --line:#e4e8ef;
+  --muted:#788397;
+  --line:#e5e9f0;
   --green:#16866b;
   --red:#c34c5b;
   --orange:#b87916;
   --shadow:0 8px 28px rgba(24,39,65,.07);
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+  scroll-behavior:smooth;
+}
+
 body{
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
   "Noto Sans JP",sans-serif;
-  padding-bottom:120px;
+  padding-bottom:125px;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
 
 header{
+  position:relative;
+  overflow:hidden;
   background:linear-gradient(125deg,#17243b,#30476a);
   color:#fff;
-  padding:28px 20px 30px;
+  padding:34px 20px 38px;
 }
+
+header::after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  right:-100px;
+  top:-130px;
+  border-radius:50%;
+  background:#ffffff0b;
+}
+
 .header-inner{
+  position:relative;
+  z-index:1;
   width:min(100%,900px);
   margin:auto;
 }
+
 .brand{
   font-size:11px;
-  font-weight:800;
-  letter-spacing:.2em;
-  color:#c6c0ff;
+  font-weight:850;
+  letter-spacing:.22em;
+  color:#c9c2ff;
 }
+
 header h1{
-  font-size:clamp(28px,6vw,39px);
-  margin:10px 0 5px;
-  letter-spacing:.02em;
+  font-size:clamp(29px,6vw,42px);
+  margin:12px 0 7px;
+  letter-spacing:.025em;
 }
+
 header p{
   margin:0;
   color:#d3d9e5;
   font-size:13px;
 }
+
 .header-tag{
   display:inline-block;
-  margin-top:17px;
-  padding:6px 11px;
+  margin-top:19px;
+  padding:7px 12px;
   border:1px solid #ffffff35;
   border-radius:30px;
   color:#e5e8f5;
   font-size:10px;
-  letter-spacing:.08em;
+  letter-spacing:.1em;
 }
 
 main{
   width:min(calc(100% - 28px),850px);
-  margin:22px auto;
+  margin:24px auto;
 }
+
 .panel{
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:17px;
-  padding:19px;
-  margin-bottom:19px;
+  border-radius:18px;
+  padding:21px;
+  margin-bottom:20px;
   box-shadow:var(--shadow);
 }
+
 .section-title{
   display:flex;
   align-items:center;
-  gap:10px;
-  margin:0 0 17px;
+  gap:11px;
+  margin:0 0 19px;
   font-size:17px;
   color:var(--navy);
 }
+
 .num{
   display:grid;
   place-items:center;
-  width:29px;
-  height:29px;
+  width:31px;
+  height:31px;
   flex-shrink:0;
-  border-radius:9px;
+  border-radius:10px;
   background:var(--purple-light);
   color:var(--purple);
   font-size:12px;
+  font-weight:850;
 }
+
 label{
   display:block;
   font-size:12px;
   font-weight:750;
   color:#4b5870;
-  margin-bottom:8px;
+  margin-bottom:9px;
 }
+
 #customerName{
   width:100%;
-  padding:14px;
+  padding:15px;
   border:1px solid #dce2ec;
-  border-radius:11px;
+  border-radius:12px;
   background:#fafbfe;
   color:var(--text);
   outline:none;
   font-size:16px;
+  transition:.2s;
 }
+
 #customerName:focus{
   border-color:var(--purple);
-  box-shadow:0 0 0 3px #7565d81c;
+  box-shadow:0 0 0 4px #7565d81c;
+  background:#fff;
 }
+
 .hint{
-  margin:8px 0 0;
+  margin:9px 0 0;
   font-size:11px;
   color:var(--muted);
+  line-height:1.7;
 }
 
 .menu-heading{
@@ -136,99 +183,137 @@ label{
   justify-content:space-between;
   align-items:end;
   gap:10px;
-  margin:27px 2px 13px;
+  margin:29px 2px 14px;
 }
+
 .menu-heading h2{
   margin:0;
   font-size:20px;
   color:var(--navy);
 }
+
 .menu-heading p{
   margin:0;
   font-size:11px;
   color:var(--muted);
 }
+
 .menu{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
 }
+
 .drink{
   min-width:0;
   background:#fff;
   border:1px solid var(--line);
-  border-radius:15px;
+  border-radius:16px;
   padding:12px;
   box-shadow:0 3px 13px #17243b08;
-  transition:border-color .15s,transform .15s;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
 }
+
 .drink.selected{
   border-color:#a99fe9;
   background:#fdfcff;
+  box-shadow:0 5px 18px #7565d814;
 }
+
 .drink-visual{
-  height:100px;
+  height:105px;
   display:grid;
   place-items:center;
-  border-radius:11px;
+  border-radius:12px;
   background:linear-gradient(145deg,#f4f6fb,#edf0f7);
-  font-size:43px;
+  font-size:45px;
+  transition:transform .18s;
 }
+
+.drink.selected .drink-visual{
+  background:linear-gradient(145deg,#f2efff,#e9e5ff);
+}
+
 .drink h3{
-  margin:12px 0 13px;
+  margin:13px 0 14px;
   min-height:20px;
   font-size:14px;
   color:var(--navy);
 }
+
 .quantity-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:5px;
 }
+
 .quantity-label{
   color:var(--muted);
   font-size:11px;
 }
+
 .stepper{
   display:flex;
   align-items:center;
   gap:7px;
 }
+
 .stepper button{
-  width:34px;
-  height:34px;
+  width:35px;
+  height:35px;
   border:1px solid #dce2ec;
-  border-radius:9px;
+  border-radius:10px;
   background:#fff;
   color:var(--navy);
   font-size:20px;
   line-height:1;
+  transition:.15s;
 }
+
+.stepper button:active{
+  transform:scale(.92);
+}
+
 .stepper button.plus{
   background:var(--navy);
   border-color:var(--navy);
   color:#fff;
 }
+
 .stepper output{
-  min-width:19px;
+  min-width:20px;
   text-align:center;
-  font-weight:800;
-  font-size:14px;
+  font-weight:850;
+  font-size:15px;
   font-variant-numeric:tabular-nums;
+}
+
+.sold-out-label{
+  display:inline-block;
+  margin-top:7px;
+  padding:4px 8px;
+  border-radius:6px;
+  background:#fff0f0;
+  color:#bd4b57;
+  font-size:10px;
+  font-weight:800;
 }
 
 .store-status{
   display:none;
   margin:0 0 18px;
-  padding:12px 14px;
-  border-radius:11px;
+  padding:13px 15px;
+  border-radius:12px;
   background:#fff4e7;
   color:#925b12;
   font-size:12px;
-  line-height:1.7;
+  line-height:1.8;
 }
-.store-status.show{display:block}
+
+.store-status.show{
+  display:block;
+}
 
 .sticky{
   position:fixed;
@@ -239,8 +324,9 @@ label{
   padding:12px 14px calc(12px + env(safe-area-inset-bottom));
   background:#ffffffed;
   border-top:1px solid var(--line);
-  backdrop-filter:blur(15px);
+  backdrop-filter:blur(16px);
 }
+
 .sticky-inner{
   width:min(100%,850px);
   margin:auto;
@@ -248,12 +334,18 @@ label{
   align-items:center;
   gap:13px;
 }
-.summary{flex:1;min-width:0}
+
+.summary{
+  flex:1;
+  min-width:0;
+}
+
 .summary strong{
   display:block;
   color:var(--navy);
   font-size:15px;
 }
+
 .summary small{
   display:block;
   margin-top:4px;
@@ -263,17 +355,24 @@ label{
   overflow:hidden;
   text-overflow:ellipsis;
 }
+
 #send{
   border:0;
-  border-radius:11px;
-  padding:15px 17px;
-  background:var(--navy);
+  border-radius:12px;
+  padding:15px 18px;
+  background:linear-gradient(135deg,#17243b,#30476a);
   color:#fff;
   font-size:13px;
-  font-weight:800;
+  font-weight:850;
   white-space:nowrap;
+  box-shadow:0 4px 12px #17243b25;
+  transition:transform .15s,opacity .15s;
 }
-#send:disabled{opacity:.45}
+
+#send:active{
+  transform:scale(.97);
+}
+
 #message{
   width:min(100%,850px);
   margin:7px auto 0;
@@ -283,100 +382,145 @@ label{
   min-height:15px;
 }
 
-.remembered-area{margin-top:30px}
+.remembered-area{
+  margin-top:33px;
+}
+
 .remembered-heading{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin:0 2px 13px;
+  margin:0 2px 14px;
 }
+
 .remembered-heading h2{
   margin:0;
   color:var(--navy);
   font-size:19px;
 }
+
 .clear-button{
   border:1px solid #e1e5ed;
   background:#fff;
   color:#667187;
-  border-radius:8px;
-  padding:8px 10px;
+  border-radius:9px;
+  padding:9px 11px;
   font-size:10px;
-  font-weight:700;
+  font-weight:750;
 }
-.remembered-list{display:grid;gap:11px}
+
+.remembered-list{
+  display:grid;
+  gap:12px;
+}
+
 .remembered-card{
   background:#fff;
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:15px;
+  border-radius:15px;
+  padding:16px;
   box-shadow:0 3px 12px #17243b06;
 }
+
 .remembered-top{
   display:flex;
   justify-content:space-between;
   align-items:start;
   gap:10px;
 }
+
 .remembered-card h3{
-  margin:0 0 4px;
+  margin:0 0 5px;
   font-size:15px;
   color:var(--navy);
 }
+
 .remembered-date{
   font-size:10px;
   color:var(--muted);
+  line-height:1.6;
 }
+
 .status{
   display:inline-block;
   border-radius:30px;
-  padding:6px 10px;
+  padding:7px 10px;
   font-size:10px;
-  font-weight:800;
+  font-weight:850;
   white-space:nowrap;
 }
-.status-未対応{background:#fff2d7;color:#986400}
-.status-準備中{background:#e8f1ff;color:#3269aa}
-.status-提供済み{background:#e2f5ed;color:#16775d}
+
+.status-未対応{
+  background:#fff2d7;
+  color:#986400;
+}
+
+.status-準備中{
+  background:#e8f1ff;
+  color:#3269aa;
+}
+
+.status-提供済み{
+  background:#e2f5ed;
+  color:#16775d;
+}
+
+.status-確認中{
+  background:#f0f1f5;
+  color:#687386;
+}
+
+.status-取得エラー{
+  background:#fff0f0;
+  color:#bd4b57;
+}
+
 .remembered-items{
-  margin:12px 0;
-  padding:10px 12px;
+  margin:13px 0;
+  padding:11px 13px;
   background:#f7f8fb;
-  border-radius:9px;
+  border-radius:10px;
   font-size:12px;
   line-height:1.9;
+  white-space:pre-line;
   color:#46536a;
 }
+
 .remembered-bottom{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
 }
+
 .order-number{
   color:var(--muted);
   font-size:10px;
 }
+
 .remove-button{
   border:1px solid #e4e7ed;
   background:#fff;
   color:#778397;
-  padding:7px 10px;
-  border-radius:8px;
+  padding:8px 10px;
+  border-radius:9px;
   font-size:10px;
 }
+
 .empty-remembered{
-  padding:19px;
+  padding:22px;
   text-align:center;
   border:1px dashed #ccd4e1;
-  border-radius:12px;
+  border-radius:13px;
   color:var(--muted);
   font-size:12px;
   background:#fff;
+  line-height:1.8;
 }
+
 footer{
-  padding:20px 10px;
+  padding:22px 10px;
   text-align:center;
   color:#9aa3b2;
   font-size:10px;
@@ -391,115 +535,183 @@ footer{
   align-items:center;
   justify-content:center;
   padding:18px;
-  background:#10182799;
+  background:#101827aa;
+  backdrop-filter:blur(4px);
 }
-.modal-backdrop.show{display:flex}
+
+.modal-backdrop.show{
+  display:flex;
+  animation:fadeIn .18s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
 .modal{
-  width:min(100%,420px);
+  width:min(100%,430px);
   max-height:85vh;
   overflow:auto;
   background:#fff;
-  border-radius:18px;
-  padding:21px;
+  border-radius:20px;
+  padding:23px;
   box-shadow:0 20px 70px #0003;
+  animation:modalIn .2s ease;
 }
+
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(12px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
 .modal h2{
   margin:0 0 8px;
   color:var(--navy);
   font-size:20px;
 }
+
 .modal-sub{
-  margin:0 0 17px;
+  margin:0 0 18px;
   color:var(--muted);
   font-size:12px;
+  line-height:1.7;
 }
+
 .confirm-items{
-  padding:13px;
-  border-radius:11px;
+  padding:14px;
+  border-radius:12px;
   background:#f5f6fa;
   font-size:13px;
   line-height:2;
 }
+
 .confirm-total{
   display:flex;
   justify-content:space-between;
-  margin:15px 0;
-  font-weight:800;
+  margin:16px 0;
+  font-weight:850;
   color:var(--navy);
 }
+
 .modal-actions{
   display:flex;
   gap:9px;
-  margin-top:18px;
+  margin-top:19px;
 }
+
 .modal-actions button{
   flex:1;
-  padding:13px 10px;
-  border-radius:10px;
+  padding:14px 10px;
+  border-radius:11px;
   font-size:12px;
-  font-weight:800;
+  font-weight:850;
 }
+
 .cancel-button{
   border:1px solid var(--line);
   background:#fff;
   color:var(--navy);
 }
+
 .confirm-button{
   border:0;
   background:var(--navy);
   color:#fff;
 }
+
 .success-box{
   text-align:center;
   padding:10px 0 2px;
 }
+
 .success-icon{
   display:grid;
   place-items:center;
-  width:58px;
-  height:58px;
-  margin:0 auto 13px;
+  width:62px;
+  height:62px;
+  margin:0 auto 15px;
   border-radius:50%;
   background:#e5f6ef;
   color:var(--green);
-  font-size:28px;
+  font-size:30px;
+  font-weight:850;
 }
-.success-box h2{margin-bottom:8px}
+
+.success-box h2{
+  margin-bottom:9px;
+}
+
 .success-box p{
   color:var(--muted);
   font-size:12px;
-  line-height:1.8;
+  line-height:1.9;
 }
+
 .success-number{
-  margin:17px 0;
-  padding:13px;
-  border-radius:11px;
+  margin:18px 0;
+  padding:15px;
+  border-radius:12px;
   background:#f5f6fa;
   color:var(--navy);
   font-size:19px;
-  font-weight:850;
+  font-weight:900;
   letter-spacing:.04em;
 }
+
 .success-close{
   width:100%;
-  padding:13px;
+  padding:14px;
   border:0;
-  border-radius:10px;
+  border-radius:11px;
   background:var(--navy);
   color:#fff;
-  font-weight:800;
+  font-weight:850;
 }
 
 @media(min-width:600px){
-  .menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  .drink{padding:13px}
-  .drink-visual{height:112px}
-  .panel{padding:23px}
+  .menu{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+  }
+
+  .drink{
+    padding:13px;
+  }
+
+  .drink-visual{
+    height:115px;
+  }
+
+  .panel{
+    padding:24px;
+  }
+}
+
+@media(max-width:380px){
+  .drink{
+    padding:10px;
+  }
+
+  .stepper{
+    gap:4px;
+  }
+
+  .stepper button{
+    width:31px;
+    height:33px;
+  }
+
+  #send{
+    padding:14px 12px;
+    font-size:12px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="header-inner">
     <div class="brand">KARAOKE · SELF ORDER</div>
@@ -510,6 +722,7 @@ footer{
 </header>
 
 <main>
+
   <div id="storeStatus" class="store-status"></div>
 
   <section class="panel">
@@ -517,13 +730,19 @@ footer{
       <span class="num">01</span>
       お名前を入力
     </h2>
+
     <label for="customerName">注文する方のお名前</label>
+
     <input
       id="customerName"
       maxlength="20"
       autocomplete="name"
+      placeholder="お名前を入力してください"
     >
-    <p class="hint">お名前は20文字以内で入力してください。</p>
+
+    <p class="hint">
+      お名前は20文字以内で入力してください。
+    </p>
   </section>
 
   <div class="menu-heading">
@@ -531,75 +750,138 @@ footer{
     <p>数量を選択してください</p>
   </div>
 
-  <section class="menu" id="menu" aria-label="ドリンクメニュー"></section>
+  <section
+    class="menu"
+    id="menu"
+    aria-label="ドリンクメニュー"
+  ></section>
 
   <section class="remembered-area">
+
     <div class="remembered-heading">
       <h2>注文状況の確認</h2>
-      <button id="clearRemembered" class="clear-button" type="button">
+
+      <button
+        id="clearRemembered"
+        class="clear-button"
+        type="button"
+      >
         保存情報をすべて削除
       </button>
     </div>
+
     <div id="rememberedList" class="remembered-list">
       <div class="empty-remembered">
         この端末に保存された注文はありません。
       </div>
     </div>
+
     <p class="hint">
       注文情報はこの端末・ブラウザに保存されます。
       別の端末では自動的に引き継がれません。
     </p>
+
   </section>
+
 </main>
 
 <div class="sticky">
   <div class="sticky-inner">
+
     <div class="summary">
-      <strong>選択中：<span id="totalCount">0</span> 杯</strong>
-      <small id="summary">ドリンクを選択してください</small>
+      <strong>
+        選択中：
+        <span id="totalCount">0</span> 杯
+      </strong>
+
+      <small id="summary">
+        ドリンクを選択してください
+      </small>
     </div>
-    <button id="send" type="button">注文内容を確認 →</button>
+
+    <button id="send" type="button">
+      注文内容を確認 →
+    </button>
+
   </div>
+
   <p id="message" role="status" aria-live="polite"></p>
 </div>
 
-<footer>KARAOKE DRINK · ORDER SYSTEM</footer>
+<footer>
+  KARAOKE DRINK · ORDER SYSTEM
+</footer>
 
 <div id="confirmModal" class="modal-backdrop">
   <div class="modal">
+
     <h2>注文内容の確認</h2>
-    <p class="modal-sub">以下の内容で注文してよろしいですか？</p>
+
+    <p class="modal-sub">
+      以下の内容で注文してよろしいですか？
+    </p>
+
     <div id="confirmName"></div>
+
     <div id="confirmItems" class="confirm-items"></div>
+
     <div class="confirm-total">
       <span>合計数量</span>
       <span id="confirmTotal">0 杯</span>
     </div>
+
     <div class="modal-actions">
-      <button id="cancelOrder" class="cancel-button" type="button">戻る</button>
-      <button id="confirmOrder" class="confirm-button" type="button">注文を確定する</button>
+      <button
+        id="cancelOrder"
+        class="cancel-button"
+        type="button"
+      >
+        戻る
+      </button>
+
+      <button
+        id="confirmOrder"
+        class="confirm-button"
+        type="button"
+      >
+        注文を確定する
+      </button>
     </div>
+
   </div>
 </div>
 
 <div id="successModal" class="modal-backdrop">
   <div class="modal">
+
     <div class="success-box">
+
       <div class="success-icon">✓</div>
+
       <h2>注文を受け付けました！</h2>
+
       <p>
         ご注文ありがとうございます。<br>
         注文状況はこの画面から確認できます。
       </p>
+
       <div id="successNumber" class="success-number"></div>
-      <button id="closeSuccess" class="success-close" type="button">
+
+      <button
+        id="closeSuccess"
+        class="success-close"
+        type="button"
+      >
         閉じる
       </button>
+
     </div>
+
   </div>
 </div>
 
 <script type="module">
+
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -608,14 +890,16 @@ import {
   collection,
   doc,
   setDoc,
-  getDoc,
   onSnapshot,
   serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+
+/* Firebase設定 */
+
 const firebaseConfig = {
-  apiKey: "AIzaSyD_RK_i7J7dvN5JFuiInax9bcYy3D18kMrI",
+  apiKey: "AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
   authDomain: "karaoke-drink-3eab2.firebaseapp.com",
   projectId: "karaoke-drink-3eab2",
   storageBucket: "karaoke-drink-3eab2.firebasestorage.app",
@@ -626,6 +910,9 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+
+/* メニュー */
 
 const drinks = [
   {name:"コーラ",icon:"🥤"},
@@ -638,23 +925,39 @@ const drinks = [
   {name:"ホットコーヒー",icon:"☕"}
 ];
 
+
+/* 設定 */
+
 const STORAGE_KEY = "karaokeDrinkRememberedOrdersV1";
 const MAX_REMEMBERED = 10;
+const MAX_QUANTITY = 20;
+
 const quantities = drinks.map(() => 0);
+
 const listeners = new Map();
 const orderCache = new Map();
 
 let rememberedOrders = loadRemembered();
+
 let isSending = false;
 let acceptingOrders = true;
 let soldOut = [];
 
 const $ = id => document.getElementById(id);
 
+
+/* 端末保存 */
+
 function loadRemembered(){
+
   try{
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    const data = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
     if(!Array.isArray(data)) return [];
+
     return data
       .filter(item =>
         item &&
@@ -662,470 +965,1004 @@ function loadRemembered(){
         item.id.length > 0
       )
       .slice(0,MAX_REMEMBERED);
+
   }catch(error){
+
     console.error("保存情報を読み込めませんでした",error);
+
     return [];
+
   }
+
 }
+
 
 function saveRemembered(){
+
   try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(rememberedOrders));
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(rememberedOrders)
+    );
+
   }catch(error){
+
     console.error(error);
+
     $("message").textContent =
       "端末に注文情報を保存できませんでした。";
+
   }
+
 }
+
+
+/* 注文内容 */
 
 function getItems(){
+
   return drinks.map((drink,index)=>({
+
     name:drink.name,
+
     quantity:quantities[index]
+
   })).filter(item=>item.quantity>0);
+
 }
+
 
 function getTotal(){
-  return quantities.reduce((sum,value)=>sum+value,0);
+
+  return quantities.reduce(
+    (sum,value)=>sum+value,
+    0
+  );
+
 }
 
+
+function hasSoldOutSelection(){
+
+  return drinks.some((drink,index)=>
+    quantities[index]>0 &&
+    soldOut.includes(drink.name)
+  );
+
+}
+
+
+/* メニュー表示 */
+
 function renderMenu(){
+
   const menu = $("menu");
+
   menu.replaceChildren();
 
   drinks.forEach((drink,index)=>{
+
     const card = document.createElement("article");
+
     card.className = "drink";
+
     card.dataset.index = index;
 
+
     const visual = document.createElement("div");
+
     visual.className = "drink-visual";
+
     visual.textContent = drink.icon;
 
+
     const title = document.createElement("h3");
+
     title.textContent = drink.name;
 
+
     const row = document.createElement("div");
+
     row.className = "quantity-row";
 
+
     const label = document.createElement("span");
+
     label.className = "quantity-label";
+
     label.textContent = "数量";
 
+
     const stepper = document.createElement("div");
+
     stepper.className = "stepper";
 
+
     const minus = document.createElement("button");
+
     minus.type = "button";
+
     minus.textContent = "−";
-    minus.setAttribute("aria-label",drink.name+"を減らす");
+
+    minus.setAttribute(
+      "aria-label",
+      drink.name+"を減らす"
+    );
+
 
     const output = document.createElement("output");
+
     output.textContent = "0";
 
-    const plus = document.createElement("button");
-    plus.type = "button";
-    plus.className = "plus";
-    plus.textContent = "+";
-    plus.setAttribute("aria-label",drink.name+"を増やす");
 
-    minus.addEventListener("click",()=>changeQuantity(index,-1));
-    plus.addEventListener("click",()=>changeQuantity(index,1));
+    const plus = document.createElement("button");
+
+    plus.type = "button";
+
+    plus.className = "plus";
+
+    plus.textContent = "+";
+
+    plus.setAttribute(
+      "aria-label",
+      drink.name+"を増やす"
+    );
+
+
+    minus.addEventListener("click",()=>{
+      changeQuantity(index,-1);
+    });
+
+    plus.addEventListener("click",()=>{
+      changeQuantity(index,1);
+    });
+
 
     stepper.append(minus,output,plus);
+
     row.append(label,stepper);
+
     card.append(visual,title,row);
+
     menu.append(card);
+
   });
 
   updateMenu();
+
 }
 
+
+/* 数量変更 */
+
 function changeQuantity(index,delta){
+
   if(!acceptingOrders){
-    $("message").textContent = "現在、注文を受け付けていません。";
+
+    $("message").textContent =
+      "現在、注文を受け付けていません。";
+
     return;
+
   }
 
   if(soldOut.includes(drinks[index].name)){
-    $("message").textContent = "このドリンクは現在品切れです。";
+
+    $("message").textContent =
+      "このドリンクは現在品切れです。";
+
     return;
+
   }
 
   quantities[index] = Math.max(
     0,
-    Math.min(20,quantities[index]+delta)
+    Math.min(
+      MAX_QUANTITY,
+      quantities[index]+delta
+    )
   );
 
   updateMenu();
+
   updateSummary();
+
   $("message").textContent = "";
+
 }
+
+
+/* メニュー更新 */
 
 function updateMenu(){
+
   document.querySelectorAll(".drink").forEach((card,index)=>{
+
     const drink = drinks[index];
+
     const isSoldOut = soldOut.includes(drink.name);
+
     const output = card.querySelector("output");
+
     const buttons = card.querySelectorAll("button");
 
-    output.textContent = String(quantities[index]);
-    card.classList.toggle("selected",quantities[index]>0);
+    const title = card.querySelector("h3");
 
-    buttons[0].disabled = quantities[index]===0;
+
+    output.textContent = String(quantities[index]);
+
+    card.classList.toggle(
+      "selected",
+      quantities[index]>0
+    );
+
+
+    buttons[0].disabled =
+      quantities[index]===0 ||
+      isSoldOut ||
+      !acceptingOrders;
+
     buttons[1].disabled =
-      quantities[index]>=20 || isSoldOut || !acceptingOrders;
+      quantities[index]>=MAX_QUANTITY ||
+      isSoldOut ||
+      !acceptingOrders;
+
+
+    title.textContent = drink.name;
+
+    let soldOutLabel = card.querySelector(".sold-out-label");
 
     if(isSoldOut){
-      card.style.opacity = ".5";
-      card.querySelector("h3").textContent = drink.name+"（品切れ）";
-      buttons.forEach(button=>button.disabled=true);
-    }else{
-      card.style.opacity = "";
-      card.querySelector("h3").textContent = drink.name;
+
+      if(!soldOutLabel){
+
+        soldOutLabel = document.createElement("span");
+
+        soldOutLabel.className = "sold-out-label";
+
+        soldOutLabel.textContent = "現在品切れ";
+
+        card.append(soldOutLabel);
+
+      }
+
+    }else if(soldOutLabel){
+
+      soldOutLabel.remove();
+
     }
+
   });
 
+
   $("send").disabled = !acceptingOrders;
+
 }
 
+
+/* 合計表示 */
+
 function updateSummary(){
+
   const items = getItems();
+
   $("totalCount").textContent = String(getTotal());
 
   $("summary").textContent = items.length
-    ? items.map(item=>`${item.name} × ${item.quantity}`).join("、")
+
+    ? items.map(item=>
+        `${item.name} × ${item.quantity}`
+      ).join("、")
+
     : "ドリンクを選択してください";
+
 }
 
+
+/* 注文確認 */
+
 function showConfirm(){
+
   $("message").textContent = "";
 
   if(!acceptingOrders){
-    $("message").textContent = "現在、注文を受け付けていません。";
+
+    $("message").textContent =
+      "現在、注文を受け付けていません。";
+
     return;
+
   }
 
+
   const name = $("customerName").value.trim();
+
   const items = getItems();
+
 
   if(!name){
-    $("message").textContent = "お名前を入力してください。";
+
+    $("message").textContent =
+      "お名前を入力してください。";
+
     $("customerName").focus();
+
     return;
+
   }
+
 
   if(name.length>20){
-    $("message").textContent = "お名前は20文字以内にしてください。";
+
+    $("message").textContent =
+      "お名前は20文字以内にしてください。";
+
     return;
+
   }
+
 
   if(!items.length){
-    $("message").textContent = "ドリンクを1つ以上選択してください。";
+
+    $("message").textContent =
+      "ドリンクを1つ以上選択してください。";
+
     return;
+
   }
 
-  $("confirmName").textContent = "お名前："+name+" さん";
+
+  if(hasSoldOutSelection()){
+
+    $("message").textContent =
+      "品切れになったドリンクが含まれています。数量を確認してください。";
+
+    return;
+
+  }
+
+
+  $("confirmName").textContent =
+    "お名前："+name+" さん";
+
+
   $("confirmItems").replaceChildren();
 
+
   items.forEach(item=>{
+
     const line = document.createElement("div");
-    line.textContent = `${item.name}　× ${item.quantity}`;
+
+    line.textContent =
+      `${item.name}　× ${item.quantity}`;
+
     $("confirmItems").append(line);
+
   });
 
-  $("confirmTotal").textContent = getTotal()+" 杯";
+
+  $("confirmTotal").textContent =
+    getTotal()+" 杯";
+
+
   $("confirmModal").classList.add("show");
+
 }
+
+
+/* 注文番号 */
 
 function createOrderNumber(id){
+
   const date = new Date().toLocaleDateString("ja-JP",{
+
     year:"numeric",
+
     month:"2-digit",
+
     day:"2-digit"
+
   }).replaceAll("/","");
 
+
   return date+"-"+id.slice(-6).toUpperCase();
+
 }
+
+
+/* 注文送信 */
 
 async function submitOrder(){
+
   if(isSending) return;
 
+
   const name = $("customerName").value.trim();
+
   const items = getItems();
 
-  if(!name || !items.length) return;
+
+  if(!acceptingOrders){
+
+    $("message").textContent =
+      "現在、注文を受け付けていません。";
+
+    $("confirmModal").classList.remove("show");
+
+    return;
+
+  }
+
+
+  if(!name || name.length>20 || !items.length){
+
+    $("confirmModal").classList.remove("show");
+
+    return;
+
+  }
+
+
+  if(hasSoldOutSelection()){
+
+    $("message").textContent =
+      "品切れになったドリンクが含まれています。数量を確認してください。";
+
+    $("confirmModal").classList.remove("show");
+
+    return;
+
+  }
+
 
   isSending = true;
+
   $("confirmOrder").disabled = true;
+
   $("confirmOrder").textContent = "送信中…";
 
+
   try{
+
     const orderRef = doc(collection(db,"orders"));
+
     const orderNumber = createOrderNumber(orderRef.id);
 
+
     await setDoc(orderRef,{
+
       name,
+
       items,
+
       status:"未対応",
+
       createdAt:serverTimestamp(),
+
       trackingToken:orderRef.id,
+
       orderNumber
+
     });
 
+
     rememberedOrders = [
+
       {
+
         id:orderRef.id,
+
         orderNumber,
+
         savedAt:Date.now()
+
       },
-      ...rememberedOrders.filter(item=>item.id!==orderRef.id)
+
+      ...rememberedOrders.filter(
+        item=>item.id!==orderRef.id
+      )
+
     ].slice(0,MAX_REMEMBERED);
 
+
     saveRemembered();
+
     startOrderListener(orderRef.id);
 
+
     $("confirmModal").classList.remove("show");
+
     $("successNumber").textContent = orderNumber;
+
     $("successModal").classList.add("show");
 
+
     $("customerName").value = "";
+
     quantities.fill(0);
+
     updateMenu();
+
     updateSummary();
+
     renderRemembered();
 
+
   }catch(error){
+
     console.error("注文送信エラー:",error);
+
     $("message").textContent =
-      "注文を送信できませんでした。通信状況を確認してください。";
+      "注文を送信できませんでした。通信状況や設定を確認してください。";
+
     $("confirmModal").classList.remove("show");
+
   }finally{
+
     isSending = false;
+
     $("confirmOrder").disabled = false;
+
     $("confirmOrder").textContent = "注文を確定する";
+
   }
+
 }
 
+
+/* 注文状況の監視 */
+
 function startOrderListener(id){
+
   if(listeners.has(id)) return;
+
 
   const orderRef = doc(db,"orders",id);
 
+
   const stop = onSnapshot(orderRef,snapshot=>{
+
     if(!snapshot.exists()){
+
       orderCache.set(id,{deleted:true});
+
       renderRemembered();
+
       return;
+
     }
+
 
     const data = snapshot.data();
 
+
     if(data.trackingToken!==id){
+
       orderCache.set(id,{invalid:true});
+
       renderRemembered();
+
       return;
+
     }
 
+
     orderCache.set(id,{
+
       name:data.name || "お客様",
-      items:Array.isArray(data.items)?data.items:[],
+
+      items:Array.isArray(data.items)
+        ? data.items
+        : [],
+
       status:data.status || "未対応",
-      orderNumber:data.orderNumber || id.slice(-6).toUpperCase(),
+
+      orderNumber:data.orderNumber ||
+        id.slice(-6).toUpperCase(),
+
       createdAt:data.createdAt?.toDate
         ? data.createdAt.toDate()
         : null
+
     });
 
+
     renderRemembered();
+
 
   },error=>{
-    console.error("注文状況の取得エラー:",error);
+
+    console.error(
+      "注文状況の取得エラー:",
+      error
+    );
+
     orderCache.set(id,{error:true});
+
     renderRemembered();
+
   });
 
+
   listeners.set(id,stop);
+
 }
 
+
+/* 注文状況の画面表示 */
+
 function renderRemembered(){
+
   const area = $("rememberedList");
+
   area.replaceChildren();
 
+
   if(!rememberedOrders.length){
+
     const empty = document.createElement("div");
+
     empty.className = "empty-remembered";
+
     empty.textContent =
       "この端末に保存された注文はありません。";
+
     area.append(empty);
+
     return;
+
   }
 
+
   rememberedOrders.forEach(saved=>{
+
     const data = orderCache.get(saved.id);
 
+
     const card = document.createElement("article");
+
     card.className = "remembered-card";
 
+
     const top = document.createElement("div");
+
     top.className = "remembered-top";
 
+
     const titleWrap = document.createElement("div");
+
     const title = document.createElement("h3");
+
     title.textContent =
-      data?.name ? data.name+" さんの注文" : "注文情報";
+      data?.name
+        ? data.name+" さんの注文"
+        : "注文情報";
+
 
     const date = document.createElement("div");
+
     date.className = "remembered-date";
+
     date.textContent = data?.createdAt
+
       ? "注文日時："+data.createdAt.toLocaleString("ja-JP")
+
       : "注文番号："+saved.orderNumber;
+
 
     titleWrap.append(title,date);
 
+
     const badge = document.createElement("span");
+
     const status = data?.status || "確認中";
-    badge.className = "status "+(
-      ["未対応","準備中","提供済み"].includes(status)
-        ? "status-"+status
-        : ""
-    );
-    badge.textContent = data?.deleted
+
+
+    let badgeClass = "status-確認中";
+
+    if(["未対応","準備中","提供済み"].includes(status)){
+
+      badgeClass = "status-"+status;
+
+    }else if(data?.error){
+
+      badgeClass = "status-取得エラー";
+
+    }
+
+
+    badge.className = "status "+badgeClass;
+
+    badge.textContent = data?.deleted || data?.invalid
+
       ? "確認できません"
-      : data?.invalid
-        ? "確認できません"
-        : data?.error
-          ? "取得エラー"
-          : status;
+
+      : data?.error
+
+        ? "取得エラー"
+
+        : status;
+
 
     top.append(titleWrap,badge);
 
+
     const itemList = document.createElement("div");
+
     itemList.className = "remembered-items";
 
+
     if(data?.items?.length){
+
       itemList.textContent = data.items
-        .map(item=>`${item.name} × ${item.quantity}`)
+
+        .map(item=>
+          `${item.name} × ${item.quantity}`
+        )
+
         .join("\n");
+
     }else if(data?.deleted || data?.invalid){
-      itemList.textContent = "注文情報を確認できません。";
+
+      itemList.textContent =
+        "注文情報を確認できません。";
+
     }else if(data?.error){
+
       itemList.textContent =
         "通信状況を確認して、ページを再読み込みしてください。";
+
     }else{
-      itemList.textContent = "注文状況を確認しています…";
+
+      itemList.textContent =
+        "注文状況を確認しています…";
+
     }
 
+
     const bottom = document.createElement("div");
+
     bottom.className = "remembered-bottom";
 
+
     const number = document.createElement("span");
+
     number.className = "order-number";
-    number.textContent = "注文番号："+saved.orderNumber;
+
+    number.textContent =
+      "注文番号："+saved.orderNumber;
+
 
     const remove = document.createElement("button");
+
     remove.type = "button";
+
     remove.className = "remove-button";
+
     remove.textContent = "この注文を非表示";
-    remove.addEventListener("click",()=>removeRemembered(saved.id));
+
+    remove.addEventListener("click",()=>{
+
+      removeRemembered(saved.id);
+
+    });
+
 
     bottom.append(number,remove);
+
     card.append(top,itemList,bottom);
+
     area.append(card);
+
   });
+
 }
 
+
+/* 個別削除 */
+
 function removeRemembered(id){
+
   const stop = listeners.get(id);
+
   if(stop) stop();
+
   listeners.delete(id);
+
   orderCache.delete(id);
+
 
   rememberedOrders =
     rememberedOrders.filter(item=>item.id!==id);
 
+
   saveRemembered();
+
   renderRemembered();
+
 }
+
+
+/* 一括削除 */
 
 function clearRemembered(){
+
   if(!rememberedOrders.length) return;
 
+
   if(!confirm(
+
     "この端末に保存した注文情報をすべて削除しますか？\n\n"+
+
     "※ 実際の注文データは削除されません。"
+
   )) return;
 
-  for(const stop of listeners.values()) stop();
+
+  for(const stop of listeners.values()){
+
+    stop();
+
+  }
+
+
   listeners.clear();
+
   orderCache.clear();
+
   rememberedOrders = [];
+
+
   saveRemembered();
+
   renderRemembered();
+
 }
+
+
+/* 以前の注文を読み込む */
 
 function loadExistingOrders(){
+
   rememberedOrders.forEach(item=>{
+
     startOrderListener(item.id);
+
   });
+
 }
 
+
+/* 店舗設定の監視 */
+
 function watchStoreSettings(){
+
   const settingsRef = doc(db,"settings","main");
 
+
   onSnapshot(settingsRef,snapshot=>{
-    if(!snapshot.exists()) return;
 
-    const settings = snapshot.data();
+    if(!snapshot.exists()){
 
-    acceptingOrders = settings.acceptingOrders !== false;
-    soldOut = Array.isArray(settings.soldOut)
-      ? settings.soldOut
-      : [];
+      acceptingOrders = true;
+
+      soldOut = [];
+
+    }else{
+
+      const settings = snapshot.data();
+
+      acceptingOrders =
+        settings.acceptingOrders !== false;
+
+      soldOut = Array.isArray(settings.soldOut)
+
+        ? settings.soldOut
+
+        : [];
+
+    }
+
 
     const status = $("storeStatus");
 
+
     if(!acceptingOrders){
+
       status.textContent =
         "現在、注文受付を停止しています。しばらくしてからご利用ください。";
+
       status.classList.add("show");
+
     }else{
+
       status.classList.remove("show");
+
     }
 
+
     updateMenu();
+
+
   },error=>{
-    console.error("店舗設定の取得エラー:",error);
+
+    console.error(
+      "店舗設定の取得エラー:",
+      error
+    );
+
   });
+
 }
 
+
+/* ボタン設定 */
+
 $("send").addEventListener("click",showConfirm);
+
+
 $("cancelOrder").addEventListener("click",()=>{
+
   $("confirmModal").classList.remove("show");
+
 });
-$("confirmOrder").addEventListener("click",submitOrder);
+
+
+$("confirmOrder").addEventListener(
+  "click",
+  submitOrder
+);
+
+
 $("closeSuccess").addEventListener("click",()=>{
+
   $("successModal").classList.remove("show");
+
 });
-$("clearRemembered").addEventListener("click",clearRemembered);
+
+
+$("clearRemembered").addEventListener(
+  "click",
+  clearRemembered
+);
+
 
 $("confirmModal").addEventListener("click",event=>{
+
   if(event.target===$("confirmModal")){
+
     $("confirmModal").classList.remove("show");
+
   }
+
 });
+
 
 $("successModal").addEventListener("click",event=>{
+
   if(event.target===$("successModal")){
+
     $("successModal").classList.remove("show");
+
   }
+
 });
 
+
+/* 初期起動 */
+
 renderMenu();
+
 updateSummary();
+
 renderRemembered();
+
 loadExistingOrders();
+
 watchStoreSettings();
+
 </script>
+
 </body>
 </html>
