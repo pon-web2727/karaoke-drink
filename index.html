@@ -9,589 +9,221 @@
 
 <style>
 :root{
-  --navy:#17243b;
-  --navy2:#30476a;
-  --purple:#7668df;
-  --bg:#f3f5f9;
-  --white:#fff;
-  --text:#202b3c;
-  --muted:#788397;
-  --line:#e5e9f0;
-  --green:#16866b;
+  --navy:#17243b;--navy2:#30476a;--purple:#7668df;
+  --bg:#f3f5f9;--white:#fff;--text:#202b3c;
+  --muted:#788397;--line:#e5e9f0;--green:#16866b;
   --red:#c34c5b;
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,
-  "Segoe UI","Noto Sans JP",sans-serif;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;
   padding-bottom:125px;
 }
-
 button,input{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
 
 header{
-  position:relative;
-  overflow:hidden;
+  position:relative;overflow:hidden;
   background:linear-gradient(125deg,#17243b,#30476a);
-  color:#fff;
-  padding:34px 20px 38px;
+  color:#fff;padding:34px 20px 38px;
 }
-
 header::after{
-  content:"";
-  position:absolute;
-  width:260px;
-  height:260px;
-  right:-100px;
-  top:-130px;
-  border-radius:50%;
-  background:#ffffff0b;
+  content:"";position:absolute;width:260px;height:260px;
+  right:-100px;top:-130px;border-radius:50%;background:#ffffff0b;
 }
-
-.header-inner{
-  position:relative;
-  z-index:1;
-  width:min(100%,900px);
-  margin:auto;
-}
-
-.header-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-
-.brand{
-  font-size:11px;
-  font-weight:850;
-  letter-spacing:.22em;
-  color:#c9c2ff;
-}
-
+.header-inner{position:relative;z-index:1;width:min(100%,900px);margin:auto}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:11px;font-weight:850;letter-spacing:.22em;color:#c9c2ff}
 .admin-link{
-  display:inline-flex;
-  padding:8px 11px;
-  border:1px solid #ffffff45;
-  border-radius:8px;
-  color:#e8eaf4;
-  background:#ffffff0b;
-  text-decoration:none;
-  font-size:10px;
-  font-weight:700;
+  display:inline-flex;padding:8px 11px;border:1px solid #ffffff45;
+  border-radius:8px;color:#e8eaf4;background:#ffffff0b;
+  text-decoration:none;font-size:10px;font-weight:700;
 }
-
-header h1{
-  font-size:clamp(29px,6vw,42px);
-  margin:12px 0 7px;
-}
-
-header p{
-  margin:0;
-  color:#d3d9e5;
-  font-size:13px;
-}
-
+header h1{font-size:clamp(29px,6vw,42px);margin:12px 0 7px}
+header p{margin:0;color:#d3d9e5;font-size:13px}
 .header-tag{
-  display:inline-block;
-  margin-top:19px;
-  padding:7px 12px;
-  border:1px solid #ffffff35;
-  border-radius:30px;
-  color:#e5e8f5;
-  font-size:10px;
-  letter-spacing:.1em;
+  display:inline-block;margin-top:19px;padding:7px 12px;
+  border:1px solid #ffffff35;border-radius:30px;
+  color:#e5e8f5;font-size:10px;letter-spacing:.1em;
 }
-
-main{
-  width:min(calc(100% - 28px),850px);
-  margin:24px auto;
-}
-
+main{width:min(calc(100% - 28px),850px);margin:24px auto}
 .panel{
-  background:var(--white);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:21px;
-  margin-bottom:20px;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:18px;padding:21px;margin-bottom:20px;
   box-shadow:0 8px 28px rgba(24,39,65,.07);
 }
-
 .section-title{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  margin:0 0 19px;
-  font-size:17px;
-  color:var(--navy);
+  display:flex;align-items:center;gap:11px;
+  margin:0 0 19px;font-size:17px;color:var(--navy);
 }
-
 .num{
-  display:grid;
-  place-items:center;
-  width:31px;
-  height:31px;
-  border-radius:10px;
-  background:#f0edff;
-  color:var(--purple);
-  font-size:12px;
-  font-weight:850;
+  display:grid;place-items:center;width:31px;height:31px;
+  border-radius:10px;background:#f0edff;color:var(--purple);
+  font-size:12px;font-weight:850;
 }
-
-label{
-  display:block;
-  font-size:12px;
-  font-weight:750;
-  color:#4b5870;
-  margin-bottom:9px;
-}
-
+label{display:block;font-size:12px;font-weight:750;color:#4b5870;margin-bottom:9px}
 #customerName{
-  width:100%;
-  padding:15px;
-  border:1px solid #dce2ec;
-  border-radius:12px;
-  background:#fafbfe;
-  outline:none;
-  font-size:16px;
+  width:100%;padding:15px;border:1px solid #dce2ec;
+  border-radius:12px;background:#fafbfe;outline:none;font-size:16px;
 }
-
 #customerName:focus{
-  border-color:var(--purple);
-  box-shadow:0 0 0 4px #7565d81c;
-  background:#fff;
+  border-color:var(--purple);box-shadow:0 0 0 4px #7565d81c;background:#fff;
 }
-
-.hint{
-  margin:9px 0 0;
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.7;
-}
-
+.hint{margin:9px 0 0;font-size:11px;color:var(--muted);line-height:1.7}
 .menu-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:10px;
-  margin:29px 2px 14px;
+  display:flex;justify-content:space-between;align-items:end;
+  gap:10px;margin:29px 2px 14px;
 }
-
-.menu-heading h2{
-  margin:0;
-  font-size:20px;
-  color:var(--navy);
-}
-
-.menu-heading p{
-  margin:0;
-  font-size:11px;
-  color:var(--muted);
-}
-
-.menu{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
+.menu-heading h2{margin:0;font-size:20px;color:var(--navy)}
+.menu-heading p{margin:0;font-size:11px;color:var(--muted)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .drink{
-  min-width:0;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:12px;
-  box-shadow:0 3px 13px #17243b08;
+  min-width:0;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:12px;box-shadow:0 3px 13px #17243b08;
 }
-
-.drink.selected{
-  border-color:#a99fe9;
-  background:#fdfcff;
-}
-
+.drink.selected{border-color:#a99fe9;background:#fdfcff}
 .drink-visual{
-  height:105px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:linear-gradient(145deg,#f4f6fb,#edf0f7);
+  height:105px;display:grid;place-items:center;overflow:hidden;
+  border-radius:12px;background:linear-gradient(145deg,#f4f6fb,#edf0f7);
   font-size:45px;
 }
-
-.drink h3{
-  margin:13px 0 14px;
-  min-height:20px;
-  font-size:14px;
-  color:var(--navy);
-}
-
-.quantity-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:5px;
-}
-
-.quantity-label{
-  color:var(--muted);
-  font-size:11px;
-}
-
-.stepper{
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
+.drink h3{margin:13px 0 14px;min-height:20px;font-size:14px;color:var(--navy)}
+.quantity-row{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.quantity-label{color:var(--muted);font-size:11px}
+.stepper{display:flex;align-items:center;gap:7px}
 .stepper button{
-  width:35px;
-  height:35px;
-  border:1px solid #dce2ec;
-  border-radius:10px;
-  background:#fff;
-  color:var(--navy);
-  font-size:20px;
+  width:35px;height:35px;border:1px solid #dce2ec;
+  border-radius:10px;background:#fff;color:var(--navy);font-size:20px;
 }
-
-.stepper button.plus{
-  background:var(--navy);
-  color:#fff;
-}
-
-.stepper output{
-  min-width:20px;
-  text-align:center;
-  font-weight:850;
-}
-
+.stepper button.plus{background:var(--navy);color:#fff}
+.stepper output{min-width:20px;text-align:center;font-weight:850}
 .sold-out-label{
-  display:inline-block;
-  margin-top:7px;
-  padding:4px 8px;
-  border-radius:6px;
-  background:#fff0f0;
-  color:#bd4b57;
-  font-size:10px;
-  font-weight:800;
+  display:inline-block;margin-top:7px;padding:4px 8px;
+  border-radius:6px;background:#fff0f0;color:#bd4b57;
+  font-size:10px;font-weight:800;
 }
-
 .store-status{
-  display:none;
-  margin:0 0 18px;
-  padding:13px 15px;
-  border-radius:12px;
-  background:#fff4e7;
-  color:#925b12;
-  font-size:12px;
-  line-height:1.8;
+  display:none;margin:0 0 18px;padding:13px 15px;
+  border-radius:12px;background:#fff4e7;color:#925b12;
+  font-size:12px;line-height:1.8;
 }
-
 .store-status.show{display:block}
-
 .sticky{
-  position:fixed;
-  z-index:10;
-  bottom:0;
-  left:0;
-  right:0;
+  position:fixed;z-index:10;bottom:0;left:0;right:0;
   padding:12px 14px calc(12px + env(safe-area-inset-bottom));
-  background:#ffffffed;
-  border-top:1px solid var(--line);
-  backdrop-filter:blur(16px);
+  background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(16px);
 }
-
 .sticky-inner{
-  width:min(100%,850px);
-  margin:auto;
-  display:flex;
-  align-items:center;
-  gap:13px;
+  width:min(100%,850px);margin:auto;display:flex;align-items:center;gap:13px;
 }
-
 .summary{flex:1;min-width:0}
-
-.summary strong{
-  display:block;
-  color:var(--navy);
-  font-size:15px;
-}
-
+.summary strong{display:block;color:var(--navy);font-size:15px}
 .summary small{
-  display:block;
-  margin-top:4px;
-  color:var(--muted);
-  font-size:10px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  display:block;margin-top:4px;color:var(--muted);font-size:10px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-
 #send{
-  border:0;
-  border-radius:12px;
-  padding:15px 18px;
+  border:0;border-radius:12px;padding:15px 18px;
   background:linear-gradient(135deg,#17243b,#30476a);
-  color:#fff;
-  font-size:13px;
-  font-weight:850;
-  white-space:nowrap;
+  color:#fff;font-size:13px;font-weight:850;white-space:nowrap;
 }
-
 #message{
-  width:min(100%,850px);
-  margin:7px auto 0;
-  text-align:center;
-  color:var(--red);
-  font-size:11px;
-  min-height:15px;
+  width:min(100%,850px);margin:7px auto 0;text-align:center;
+  color:var(--red);font-size:11px;min-height:15px;
 }
-
 .remembered-area{margin-top:33px}
-
 .remembered-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin:0 2px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:0 2px 14px;
 }
-
-.remembered-heading h2{
-  margin:0;
-  color:var(--navy);
-  font-size:19px;
-}
-
+.remembered-heading h2{margin:0;color:var(--navy);font-size:19px}
 .clear-button,.remove-button{
-  border:1px solid #e1e5ed;
-  background:#fff;
-  color:#667187;
-  border-radius:9px;
-  padding:9px 11px;
-  font-size:10px;
-  font-weight:750;
+  border:1px solid #e1e5ed;background:#fff;color:#667187;
+  border-radius:9px;padding:9px 11px;font-size:10px;font-weight:750;
 }
-
 .remembered-list{display:grid;gap:12px}
-
 .remembered-card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:16px;
+  background:#fff;border:1px solid var(--line);
+  border-radius:15px;padding:16px;
 }
-
-.remembered-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:start;
-  gap:10px;
-}
-
-.remembered-card h3{
-  margin:0 0 5px;
-  font-size:15px;
-  color:var(--navy);
-}
-
-.remembered-date{
-  font-size:10px;
-  color:var(--muted);
-  line-height:1.6;
-}
-
+.remembered-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.remembered-card h3{margin:0 0 5px;font-size:15px;color:var(--navy)}
+.remembered-date{font-size:10px;color:var(--muted);line-height:1.6;white-space:pre-line}
 .status{
-  display:inline-block;
-  border-radius:30px;
-  padding:7px 10px;
-  font-size:10px;
-  font-weight:850;
-  white-space:nowrap;
+  display:inline-block;border-radius:30px;padding:7px 10px;
+  font-size:10px;font-weight:850;white-space:nowrap;
 }
-
 .status-未対応{background:#fff2d7;color:#986400}
 .status-準備中{background:#e8f1ff;color:#3269aa}
 .status-提供済み{background:#e2f5ed;color:#16775d}
 .status-確認中{background:#f0f1f5;color:#687386}
 .status-取得エラー{background:#fff0f0;color:#bd4b57}
-
+.status-削除済み{background:#f0f1f5;color:#687386}
 .remembered-items{
-  margin:13px 0;
-  padding:11px 13px;
-  background:#f7f8fb;
-  border-radius:10px;
-  font-size:12px;
-  line-height:1.9;
-  white-space:pre-line;
-  color:#46536a;
+  margin:13px 0;padding:11px 13px;background:#f7f8fb;
+  border-radius:10px;font-size:12px;line-height:1.9;
+  white-space:pre-line;color:#46536a;
 }
-
-.remembered-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-
+.remembered-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .order-number{color:var(--muted);font-size:10px}
-
 .empty-remembered{
-  padding:22px;
-  text-align:center;
-  border:1px dashed #ccd4e1;
-  border-radius:13px;
-  color:var(--muted);
-  font-size:12px;
-  background:#fff;
-  line-height:1.8;
+  padding:22px;text-align:center;border:1px dashed #ccd4e1;
+  border-radius:13px;color:var(--muted);font-size:12px;
+  background:#fff;line-height:1.8;
 }
-
-footer{
-  padding:22px 10px;
-  text-align:center;
-  color:#9aa3b2;
-  font-size:10px;
-  letter-spacing:.16em;
-}
-
+footer{padding:22px 10px;text-align:center;color:#9aa3b2;font-size:10px;letter-spacing:.16em}
 .modal-backdrop{
-  position:fixed;
-  z-index:30;
-  inset:0;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  background:#101827aa;
-  backdrop-filter:blur(4px);
+  position:fixed;z-index:30;inset:0;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:#101827aa;backdrop-filter:blur(4px);
 }
-
 .modal-backdrop.show{display:flex}
-
 .modal{
-  width:min(100%,430px);
-  max-height:85vh;
-  overflow:auto;
-  background:#fff;
-  border-radius:20px;
-  padding:23px;
+  width:min(100%,430px);max-height:85vh;overflow:auto;
+  background:#fff;border-radius:20px;padding:23px;
   box-shadow:0 20px 70px #0003;
 }
-
-.modal h2{
-  margin:0 0 8px;
-  color:var(--navy);
-  font-size:20px;
-}
-
-.modal-sub{
-  margin:0 0 18px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-}
-
+.modal h2{margin:0 0 8px;color:var(--navy);font-size:20px}
+.modal-sub{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.7}
 .confirm-items{
-  padding:14px;
-  border-radius:12px;
-  background:#f5f6fa;
-  font-size:13px;
-  line-height:2;
+  margin-top:12px;padding:14px;border-radius:12px;
+  background:#f5f6fa;font-size:13px;line-height:2;
 }
-
 .confirm-total{
-  display:flex;
-  justify-content:space-between;
-  margin:16px 0;
-  font-weight:850;
-  color:var(--navy);
+  display:flex;justify-content:space-between;
+  margin:16px 0;font-weight:850;color:var(--navy);
 }
-
-.modal-actions{
-  display:flex;
-  gap:9px;
-  margin-top:19px;
-}
-
+.modal-actions{display:flex;gap:9px;margin-top:19px}
 .modal-actions button{
-  flex:1;
-  padding:14px 10px;
-  border-radius:11px;
-  font-size:12px;
-  font-weight:850;
+  flex:1;padding:14px 10px;border-radius:11px;
+  font-size:12px;font-weight:850;
 }
-
-.cancel-button{
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--navy);
-}
-
-.confirm-button{
-  border:0;
-  background:var(--navy);
-  color:#fff;
-}
-
+.cancel-button{border:1px solid var(--line);background:#fff;color:var(--navy)}
+.confirm-button{border:0;background:var(--navy);color:#fff}
 .success-box{text-align:center;padding:10px 0 2px}
-
 .success-icon{
-  display:grid;
-  place-items:center;
-  width:62px;
-  height:62px;
-  margin:0 auto 15px;
-  border-radius:50%;
-  background:#e5f6ef;
-  color:var(--green);
-  font-size:30px;
-  font-weight:850;
+  display:grid;place-items:center;width:62px;height:62px;
+  margin:0 auto 15px;border-radius:50%;background:#e5f6ef;
+  color:var(--green);font-size:30px;font-weight:850;
 }
-
-.success-box p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.9;
-}
-
+.success-box p{color:var(--muted);font-size:12px;line-height:1.9}
 .success-number{
-  margin:18px 0;
-  padding:15px;
-  border-radius:12px;
-  background:#f5f6fa;
-  color:var(--navy);
-  font-size:19px;
-  font-weight:900;
+  margin:18px 0;padding:15px;border-radius:12px;
+  background:#f5f6fa;color:var(--navy);font-size:19px;font-weight:900;
 }
-
 .success-close{
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:11px;
-  background:var(--navy);
-  color:#fff;
-  font-weight:850;
+  width:100%;padding:14px;border:0;border-radius:11px;
+  background:var(--navy);color:#fff;font-weight:850;
 }
-
 @media(min-width:600px){
   .menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  .drink{padding:13px}
-  .drink-visual{height:115px}
-  .panel{padding:24px}
+  .drink{padding:13px}.drink-visual{height:115px}.panel{padding:24px}
 }
-
 @media(max-width:380px){
-  .drink{padding:10px}
-  .stepper{gap:4px}
+  .drink{padding:10px}.stepper{gap:4px}
   .stepper button{width:31px;height:33px}
   #send{padding:14px 12px;font-size:12px}
 }
@@ -599,7 +231,6 @@ footer{
 </head>
 
 <body>
-
 <header>
   <div class="header-inner">
     <div class="header-top">
@@ -616,22 +247,11 @@ footer{
   <div id="storeStatus" class="store-status"></div>
 
   <section class="panel">
-    <h2 class="section-title">
-      <span class="num">01</span>
-      お客様情報
-    </h2>
-
+    <h2 class="section-title"><span class="num">01</span>お客様情報</h2>
     <label for="customerName">お名前・部屋番号</label>
-    <input
-      id="customerName"
-      type="text"
-      maxlength="30"
-      placeholder="例：山田 / 101号室"
-      autocomplete="name"
-    >
-    <p class="hint">
-      注文を確認するために使用します。
-    </p>
+    <input id="customerName" type="text" maxlength="30"
+      placeholder="例：山田 / 101号室" autocomplete="name">
+    <p class="hint">注文を確認するために使用します。</p>
   </section>
 
   <div class="menu-heading">
@@ -644,11 +264,8 @@ footer{
   <section class="remembered-area">
     <div class="remembered-heading">
       <h2>注文状況の確認</h2>
-      <button id="clearRemembered" class="clear-button">
-        履歴をすべて消す
-      </button>
+      <button id="clearRemembered" class="clear-button">履歴をすべて消す</button>
     </div>
-
     <div id="rememberedList" class="remembered-list"></div>
   </section>
 </main>
@@ -666,74 +283,45 @@ footer{
   <div id="message"></div>
 </div>
 
-<!-- 注文確認モーダル -->
 <div id="confirmModal" class="modal-backdrop">
   <div class="modal">
     <h2>注文内容の確認</h2>
-    <p class="modal-sub">
-      以下の内容で注文してよろしいですか？
-    </p>
-
-    <div>
-      <strong>お名前：</strong>
-      <span id="confirmName"></span>
-    </div>
-
+    <p class="modal-sub">以下の内容で注文してよろしいですか？</p>
+    <div><strong>お名前：</strong><span id="confirmName"></span></div>
     <div id="confirmItems" class="confirm-items"></div>
-
     <div class="confirm-total">
-      <span>合計数量</span>
-      <span id="confirmTotal"></span>
+      <span>合計数量</span><span id="confirmTotal"></span>
     </div>
-
     <div class="modal-actions">
-      <button id="cancelOrder" class="cancel-button">
-        戻る
-      </button>
-      <button id="confirmOrder" class="confirm-button">
-        注文を確定する
-      </button>
+      <button id="cancelOrder" class="cancel-button">戻る</button>
+      <button id="confirmOrder" class="confirm-button">注文を確定する</button>
     </div>
   </div>
 </div>
 
-<!-- 注文完了モーダル -->
 <div id="successModal" class="modal-backdrop">
   <div class="modal">
     <div class="success-box">
       <div class="success-icon">✓</div>
       <h2>注文を受け付けました！</h2>
-      <p>
-        ご注文ありがとうございます。<br>
-        以下の注文番号を控えておいてください。
-      </p>
+      <p>ご注文ありがとうございます。<br>以下の注文番号を控えておいてください。</p>
       <div id="successNumber" class="success-number"></div>
       <p>注文状況は下の「注文状況の確認」から確認できます。</p>
-      <button id="closeSuccess" class="success-close">
-        閉じる
-      </button>
+      <button id="closeSuccess" class="success-close">閉じる</button>
     </div>
   </div>
 </div>
 
 <script type="module">
-
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-  getFirestore,
-  collection,
-  doc,
-  setDoc,
-  onSnapshot,
-  serverTimestamp
+  getFirestore,collection,doc,setDoc,onSnapshot,serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-
 /* Firebase設定 */
-
 const firebaseConfig = {
   apiKey: "AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
   authDomain: "karaoke-drink-3eab2.firebaseapp.com",
@@ -747,28 +335,24 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-
-/* ドリンク一覧 */
-
-const drinks = [
-  {name:"コーラ",icon:"🥤"},
-  {name:"オレンジジュース",icon:"🍊"},
-  {name:"カルピス",icon:"🥛"},
-  {name:"麦茶",icon:"🍵"},
-  {name:"緑茶",icon:"🍃"},
-  {name:"水",icon:"💧"},
-  {name:"サイダー",icon:"🫧"},
-  {name:"ホットコーヒー",icon:"☕"}
+/* 初期メニュー */
+let drinks = [
+  {id:"cola",name:"コーラ",imageUrl:"",visible:true,icon:"🥤"},
+  {id:"orange",name:"オレンジジュース",imageUrl:"",visible:true,icon:"🍊"},
+  {id:"calpis",name:"カルピス",imageUrl:"",visible:true,icon:"🥛"},
+  {id:"mugicha",name:"麦茶",imageUrl:"",visible:true,icon:"🍵"},
+  {id:"green-tea",name:"緑茶",imageUrl:"",visible:true,icon:"🍃"},
+  {id:"water",name:"水",imageUrl:"",visible:true,icon:"💧"},
+  {id:"cider",name:"サイダー",imageUrl:"",visible:true,icon:"🫧"},
+  {id:"coffee",name:"ホットコーヒー",imageUrl:"",visible:true,icon:"☕"}
 ];
 
-
 /* 基本設定 */
-
 const STORAGE_KEY = "karaokeDrinkRememberedOrdersV1";
 const MAX_REMEMBERED = 10;
 const MAX_QUANTITY = 20;
 
-let quantities = drinks.map(() => 0);
+let quantities = drinks.map(()=>0);
 let listeners = new Map();
 let orderCache = new Map();
 let rememberedOrders = loadRemembered();
@@ -776,90 +360,103 @@ let rememberedOrders = loadRemembered();
 let isSending = false;
 let acceptingOrders = true;
 let soldOut = [];
+let settingsSignature = null;
 
-
-/* 保存データ読み込み */
-
+/* 保存済み履歴を読み込む */
 function loadRemembered(){
   try{
-    const data = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     if(!Array.isArray(data)) return [];
 
-    return data
-      .filter(item =>
-        item &&
-        typeof item.id === "string" &&
-        typeof item.orderNumber === "string"
-      )
-      .slice(0,MAX_REMEMBERED);
-
+    return data.filter(item=>
+      item &&
+      typeof item.id==="string" &&
+      typeof item.orderNumber==="string"
+    ).slice(0,MAX_REMEMBERED);
   }catch(error){
+    console.warn("注文履歴を読み込めませんでした:",error);
     return [];
   }
 }
 
-
-/* 保存 */
-
+/* 履歴を保存 */
 function saveRemembered(){
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(rememberedOrders)
-  );
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(rememberedOrders));
+  }catch(error){
+    console.warn("注文履歴を保存できませんでした:",error);
+  }
 }
 
-
-/* 選択中の商品 */
-
+/* 選択中の商品を取得 */
 function getItems(){
   return drinks
     .map((drink,index)=>({
       name:drink.name,
       quantity:quantities[index]
     }))
-    .filter(item=>item.quantity>0);
+    .filter((item,index)=>
+      item.quantity>0 && drinks[index].visible!==false
+    );
 }
-
 
 /* 合計数量 */
-
 function getTotal(){
-  return quantities.reduce((sum,value)=>sum+value,0);
+  return getItems().reduce((sum,item)=>sum+item.quantity,0);
 }
 
-
 /* 品切れ商品が選択されているか */
-
 function hasSoldOutSelection(){
   return drinks.some((drink,index)=>
+    drink.visible!==false &&
     soldOut.includes(drink.name) &&
     quantities[index]>0
   );
 }
 
+/* メッセージ表示 */
+function showMessage(text){
+  document.getElementById("message").textContent = text;
+}
+
+/* 注文確認画面を閉じる */
+function closeConfirm(){
+  document.getElementById("confirmModal").classList.remove("show");
+}
 
 /* メニュー表示 */
-
 function renderMenu(){
-  const menu = document.getElementById("menu");
-  menu.replaceChildren();
+  const menuElement = document.getElementById("menu");
+  menuElement.replaceChildren();
 
   drinks.forEach((drink,index)=>{
+    if(drink.visible===false) return;
+
     const isSoldOut = soldOut.includes(drink.name);
 
     const card = document.createElement("article");
     card.className = "drink";
-
-    if(quantities[index]>0){
-      card.classList.add("selected");
-    }
+    if(quantities[index]>0) card.classList.add("selected");
 
     const visual = document.createElement("div");
     visual.className = "drink-visual";
-    visual.textContent = drink.icon;
+
+    if(drink.imageUrl){
+      const image = document.createElement("img");
+      image.src = drink.imageUrl;
+      image.alt = drink.name;
+      image.style.width = "100%";
+      image.style.height = "100%";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "12px";
+      image.onerror = ()=>{
+        visual.replaceChildren();
+        visual.textContent = drink.icon || "🥤";
+      };
+      visual.append(image);
+    }else{
+      visual.textContent = drink.icon || "🥤";
+    }
 
     const title = document.createElement("h3");
     title.textContent = drink.name;
@@ -867,9 +464,9 @@ function renderMenu(){
     const quantityRow = document.createElement("div");
     quantityRow.className = "quantity-row";
 
-    const label = document.createElement("span");
-    label.className = "quantity-label";
-    label.textContent = "数量";
+    const quantityLabel = document.createElement("span");
+    quantityLabel.className = "quantity-label";
+    quantityLabel.textContent = "数量";
 
     const stepper = document.createElement("div");
     stepper.className = "stepper";
@@ -877,8 +474,7 @@ function renderMenu(){
     const minus = document.createElement("button");
     minus.type = "button";
     minus.textContent = "−";
-    minus.disabled = isSoldOut || quantities[index]===0;
-    minus.setAttribute("aria-label",drink.name+"を1杯減らす");
+    minus.disabled = isSoldOut || quantities[index]===0 || !acceptingOrders;
 
     const output = document.createElement("output");
     output.textContent = quantities[index];
@@ -887,24 +483,14 @@ function renderMenu(){
     plus.type = "button";
     plus.className = "plus";
     plus.textContent = "+";
-    plus.disabled =
-      isSoldOut ||
-      !acceptingOrders ||
+    plus.disabled = isSoldOut || !acceptingOrders ||
       quantities[index]>=MAX_QUANTITY;
 
-    plus.setAttribute("aria-label",drink.name+"を1杯増やす");
-
-    minus.addEventListener("click",()=>{
-      changeQuantity(index,-1);
-    });
-
-    plus.addEventListener("click",()=>{
-      changeQuantity(index,1);
-    });
+    minus.addEventListener("click",()=>changeQuantity(index,-1));
+    plus.addEventListener("click",()=>changeQuantity(index,1));
 
     stepper.append(minus,output,plus);
-    quantityRow.append(label,stepper);
-
+    quantityRow.append(quantityLabel,stepper);
     card.append(visual,title,quantityRow);
 
     if(isSoldOut){
@@ -914,86 +500,69 @@ function renderMenu(){
       card.append(soldLabel);
     }
 
-    menu.append(card);
+    menuElement.append(card);
   });
 
   updateSummary();
 }
 
-
 /* 数量変更 */
-
 function changeQuantity(index,difference){
   if(!acceptingOrders) return;
+  if(!drinks[index] || drinks[index].visible===false) return;
   if(soldOut.includes(drinks[index].name)) return;
 
   const next = quantities[index]+difference;
-
   if(next<0 || next>MAX_QUANTITY) return;
 
-  quantities[index]=next;
-
+  quantities[index] = next;
   renderMenu();
 }
 
-
 /* メニュー更新 */
-
 function updateMenu(){
   renderMenu();
 }
 
-
 /* 注文概要更新 */
-
 function updateSummary(){
-  const total = getTotal();
   const items = getItems();
+  const total = getTotal();
 
-  document.getElementById("totalCount").textContent =
-    total+" 杯";
-
+  document.getElementById("totalCount").textContent = total+" 杯";
   document.getElementById("summary").textContent =
     items.length
       ? items.map(item=>item.name+" × "+item.quantity).join(" / ")
       : "ドリンクを選択してください";
 
-  const send = document.getElementById("send");
-
-  send.disabled =
-    !acceptingOrders ||
-    total===0 ||
-    isSending;
+  document.getElementById("send").disabled =
+    !acceptingOrders || total===0 || isSending;
 }
 
-
 /* 注文確認画面 */
-
 function showConfirm(){
-  const message = document.getElementById("message");
-  message.textContent = "";
+  showMessage("");
 
   if(!acceptingOrders){
-    message.textContent = "現在、注文を受け付けていません。";
+    showMessage("現在、注文を受け付けていません。");
     return;
   }
 
-  const name = document.getElementById("customerName")
-    .value.trim();
+  const name = document.getElementById("customerName").value.trim();
 
   if(!name){
-    message.textContent = "お名前・部屋番号を入力してください。";
+    showMessage("お名前・部屋番号を入力してください。");
     document.getElementById("customerName").focus();
     return;
   }
 
   if(getTotal()===0){
-    message.textContent = "ドリンクを1杯以上選択してください。";
+    showMessage("ドリンクを1杯以上選択してください。");
     return;
   }
 
   if(hasSoldOutSelection()){
-    message.textContent = "品切れの商品が選択されています。";
+    showMessage("品切れの商品が選択されています。数量を変更してください。");
     return;
   }
 
@@ -1008,23 +577,16 @@ function showConfirm(){
     confirmItems.append(line);
   });
 
-  document.getElementById("confirmTotal").textContent =
-    getTotal()+" 杯";
-
-  document.getElementById("confirmModal")
-    .classList.add("show");
+  document.getElementById("confirmTotal").textContent = getTotal()+" 杯";
+  document.getElementById("confirmModal").classList.add("show");
 }
 
-
 /* 注文番号作成 */
-
 function createOrderNumber(id){
-  const shortId = id.slice(-6).toUpperCase();
-  return "KD-"+shortId;
+  return "KD-"+id.slice(-6).toUpperCase();
 }
 
 /* 注文状況の監視 */
-
 function startOrderListener(id){
   if(listeners.has(id)) return;
 
@@ -1035,27 +597,18 @@ function startOrderListener(id){
     snapshot=>{
       if(!snapshot.exists()){
         orderCache.set(id,{
-          status:"削除済み",
-          items:[],
-          name:""
+          status:"削除済み",items:[],name:""
         });
-
         renderRemembered();
         return;
       }
 
       const data = snapshot.data();
 
-      if(
-        data.trackingToken &&
-        data.trackingToken!==id
-      ){
+      if(data.trackingToken && data.trackingToken!==id){
         orderCache.set(id,{
-          status:"確認中",
-          items:[],
-          name:""
+          status:"確認中",items:[],name:""
         });
-
         renderRemembered();
         return;
       }
@@ -1072,13 +625,9 @@ function startOrderListener(id){
     },
     error=>{
       console.error("注文状況取得エラー:",error);
-
       orderCache.set(id,{
-        status:"取得エラー",
-        items:[],
-        name:""
+        status:"取得エラー",items:[],name:""
       });
-
       renderRemembered();
     }
   );
@@ -1086,13 +635,9 @@ function startOrderListener(id){
   listeners.set(id,unsubscribe);
 }
 
-
 /* 注文履歴の表示 */
-
 function renderRemembered(){
-  const container =
-    document.getElementById("rememberedList");
-
+  const container = document.getElementById("rememberedList");
   container.replaceChildren();
 
   if(rememberedOrders.length===0){
@@ -1100,7 +645,6 @@ function renderRemembered(){
     empty.className = "empty-remembered";
     empty.textContent =
       "まだ注文履歴はありません。注文すると、ここに表示されます。";
-
     container.append(empty);
     return;
   }
@@ -1115,16 +659,13 @@ function renderRemembered(){
     top.className = "remembered-top";
 
     const info = document.createElement("div");
-
     const title = document.createElement("h3");
-    title.textContent =
-      data.name || "注文情報";
+    title.textContent = data.name || "注文情報";
 
     const date = document.createElement("div");
     date.className = "remembered-date";
 
     let dateText = "注文番号："+saved.orderNumber;
-
     const timestamp = data.createdAt;
 
     if(timestamp && typeof timestamp.toDate==="function"){
@@ -1132,30 +673,19 @@ function renderRemembered(){
     }
 
     date.textContent = dateText;
-
     info.append(title,date);
 
     const status = document.createElement("span");
+    const currentStatus = data.status || "確認中";
+    const allowedStatuses = [
+      "未対応","準備中","提供済み","確認中",
+      "取得エラー","削除済み"
+    ];
+    const safeStatus = allowedStatuses.includes(currentStatus)
+      ? currentStatus : "確認中";
 
-    const currentStatus =
-      data.status || "確認中";
-
-    status.className = "status";
-
-    const safeStatus = [
-      "未対応",
-      "準備中",
-      "提供済み",
-      "確認中",
-      "取得エラー",
-      "削除済み"
-    ].includes(currentStatus)
-      ? currentStatus
-      : "確認中";
-
-    status.classList.add("status-"+safeStatus);
+    status.className = "status status-"+safeStatus;
     status.textContent = safeStatus;
-
     top.append(info,status);
 
     const items = document.createElement("div");
@@ -1165,11 +695,9 @@ function renderRemembered(){
       items.textContent =
         "この注文は管理画面から削除された可能性があります。";
     }else if(Array.isArray(data.items) && data.items.length){
-      items.textContent = data.items
-        .map(item=>
-          item.name+" × "+item.quantity+" 杯"
-        )
-        .join("\n");
+      items.textContent = data.items.map(item=>
+        item.name+" × "+item.quantity+" 杯"
+      ).join("\n");
     }else{
       items.textContent = "注文内容を確認しています。";
     }
@@ -1185,48 +713,35 @@ function renderRemembered(){
     remove.className = "remove-button";
     remove.type = "button";
     remove.textContent = "この履歴を削除";
-
-    remove.addEventListener("click",()=>{
-      removeRemembered(saved.id);
-    });
+    remove.addEventListener("click",()=>removeRemembered(saved.id));
 
     bottom.append(number,remove);
-
     card.append(top,items,bottom);
     container.append(card);
   });
 }
 
-
 /* 履歴を1件削除 */
-
 function removeRemembered(id){
   const unsubscribe = listeners.get(id);
-
   if(unsubscribe){
     unsubscribe();
     listeners.delete(id);
   }
 
   orderCache.delete(id);
-
-  rememberedOrders =
-    rememberedOrders.filter(item=>item.id!==id);
-
+  rememberedOrders = rememberedOrders.filter(item=>item.id!==id);
   saveRemembered();
   renderRemembered();
 }
 
-
 /* 履歴をすべて削除 */
-
 function clearRemembered(){
   if(rememberedOrders.length===0) return;
 
   const result = confirm(
     "この端末に保存されている注文履歴をすべて削除しますか？\n\n※実際の注文データは削除されません。"
   );
-
   if(!result) return;
 
   for(const unsubscribe of listeners.values()){
@@ -1235,48 +750,104 @@ function clearRemembered(){
 
   listeners.clear();
   orderCache.clear();
-
-  rememberedOrders=[];
+  rememberedOrders = [];
 
   saveRemembered();
   renderRemembered();
 }
 
-
-/* 保存済み注文の監視を開始 */
-
+/* 保存済み注文の監視 */
 function loadExistingOrders(){
   rememberedOrders.forEach(saved=>{
     startOrderListener(saved.id);
   });
 }
 
-
-/* 店舗設定の監視 */
-
+/* 管理画面の店舗設定を監視 */
 function watchStoreSettings(){
   const settingsRef = doc(db,"settings","main");
 
   onSnapshot(
     settingsRef,
     snapshot=>{
+      let data = {};
+
       if(snapshot.exists()){
-        const data = snapshot.data();
-
-        acceptingOrders =
-          data.acceptingOrders !== false;
-
-        soldOut = Array.isArray(data.soldOut)
-          ? data.soldOut
-          : [];
-
-      }else{
-        acceptingOrders = true;
-        soldOut = [];
+        data = snapshot.data();
       }
 
-      const status =
-        document.getElementById("storeStatus");
+      const nextAcceptingOrders = data.acceptingOrders !== false;
+      const nextSoldOut = Array.isArray(data.soldOut)
+        ? data.soldOut.filter(name=>typeof name==="string")
+        : [];
+
+      let nextMenu = drinks;
+
+      if(Array.isArray(data.menu)){
+        nextMenu = data.menu
+          .filter(item=>item && typeof item==="object")
+          .map((item,index)=>({
+            id:String(item.id || item.name || index),
+            name:String(item.name || "名称未設定"),
+            imageUrl:typeof item.imageUrl==="string" ? item.imageUrl : "",
+            visible:item.visible !== false,
+            icon:typeof item.icon==="string" && item.icon
+              ? item.icon : "🥤"
+          }));
+      }
+
+      /* 設定変更を検知 */
+      const nextSignature = JSON.stringify({
+        acceptingOrders:nextAcceptingOrders,
+        soldOut:nextSoldOut,
+        menu:nextMenu
+      });
+
+      const settingsChanged =
+        settingsSignature!==null &&
+        settingsSignature!==nextSignature;
+
+      /* 確認画面を開いている最中に設定が変わったら閉じる */
+      if(settingsChanged &&
+         document.getElementById("confirmModal").classList.contains("show")){
+        closeConfirm();
+        showMessage(
+          "メニューまたは店舗設定が更新されました。注文内容をもう一度確認してください。"
+        );
+      }
+
+      settingsSignature = nextSignature;
+      acceptingOrders = nextAcceptingOrders;
+      soldOut = nextSoldOut;
+
+      if(Array.isArray(data.menu)){
+        const oldQuantities = new Map();
+
+        drinks.forEach((drink,index)=>{
+          oldQuantities.set(
+            drink.id || drink.name,
+            quantities[index] || 0
+          );
+        });
+
+        drinks = nextMenu;
+
+        /* 非表示・品切れの商品は数量を引き継がない */
+        quantities = drinks.map(drink=>{
+          if(drink.visible===false) return 0;
+          if(soldOut.includes(drink.name)) return 0;
+          return oldQuantities.get(drink.id) || 0;
+        });
+      }else{
+        /* メニュー項目がない場合も非表示・品切れを整理 */
+        quantities = drinks.map((drink,index)=>{
+          if(drink.visible===false) return 0;
+          if(soldOut.includes(drink.name)) return 0;
+          return quantities[index] || 0;
+        });
+      }
+
+      const status = document.getElementById("storeStatus");
 
       if(acceptingOrders){
         status.classList.remove("show");
@@ -1284,7 +855,6 @@ function watchStoreSettings(){
       }else{
         status.textContent =
           "現在、注文を受け付けていません。しばらくしてから再度ご確認ください。";
-
         status.classList.add("show");
       }
 
@@ -1293,73 +863,57 @@ function watchStoreSettings(){
     error=>{
       console.error("店舗設定取得エラー:",error);
 
-      const status =
-        document.getElementById("storeStatus");
-
+      const status = document.getElementById("storeStatus");
       status.textContent =
         "店舗設定を取得できませんでした。ページを再読み込みしてください。";
-
       status.classList.add("show");
     }
   );
 }
 
-
 /* 注文送信 */
-
 async function submitOrder(){
   if(isSending) return;
 
-  const message =
-    document.getElementById("message");
-
-  message.textContent = "";
+  showMessage("");
 
   if(!acceptingOrders){
-    message.textContent =
-      "現在、注文を受け付けていません。";
+    showMessage("現在、注文を受け付けていません。");
+    closeConfirm();
     return;
   }
 
-  const name =
-    document.getElementById("customerName")
-      .value.trim();
-
+  const name = document.getElementById("customerName").value.trim();
   const items = getItems();
 
   if(!name){
-    message.textContent =
-      "お名前・部屋番号を入力してください。";
+    showMessage("お名前・部屋番号を入力してください。");
+    closeConfirm();
     return;
   }
 
   if(items.length===0){
-    message.textContent =
-      "ドリンクを1杯以上選択してください。";
+    showMessage("ドリンクを1杯以上選択してください。");
+    closeConfirm();
     return;
   }
 
   if(hasSoldOutSelection()){
-    message.textContent =
-      "品切れの商品が選択されています。";
+    showMessage("品切れの商品が選択されています。数量を変更してください。");
+    closeConfirm();
     return;
   }
 
   isSending = true;
 
-  const confirmButton =
-    document.getElementById("confirmOrder");
-
+  const confirmButton = document.getElementById("confirmOrder");
   confirmButton.disabled = true;
   confirmButton.textContent = "送信中...";
-
   updateSummary();
 
   try{
     const orderRef = doc(collection(db,"orders"));
-
-    const orderNumber =
-      createOrderNumber(orderRef.id);
+    const orderNumber = createOrderNumber(orderRef.id);
 
     await setDoc(orderRef,{
       name:name,
@@ -1376,90 +930,72 @@ async function submitOrder(){
       savedAt:Date.now()
     });
 
-    rememberedOrders =
-      rememberedOrders.slice(0,MAX_REMEMBERED);
-
+    rememberedOrders = rememberedOrders.slice(0,MAX_REMEMBERED);
     saveRemembered();
+
+    /* 上限を超えて履歴から外れた注文の監視を解除 */
+    const activeIds = new Set(rememberedOrders.map(item=>item.id));
+    for(const [id,unsubscribe] of listeners.entries()){
+      if(!activeIds.has(id)){
+        unsubscribe();
+        listeners.delete(id);
+        orderCache.delete(id);
+      }
+    }
 
     loadExistingOrders();
 
-    document.getElementById("confirmModal")
-      .classList.remove("show");
+    closeConfirm();
 
-    document.getElementById("successNumber")
-      .textContent = orderNumber;
-
-    document.getElementById("successModal")
-      .classList.add("show");
+    document.getElementById("successNumber").textContent = orderNumber;
+    document.getElementById("successModal").classList.add("show");
 
     document.getElementById("customerName").value = "";
-
     quantities = drinks.map(()=>0);
 
     updateMenu();
-    updateSummary();
     renderRemembered();
 
   }catch(error){
     console.error("注文送信エラー:",error);
-
-    message.textContent =
-      "注文を送信できませんでした。通信環境を確認して、もう一度お試しください。";
-
+    showMessage(
+      "注文を送信できませんでした。通信環境を確認して、もう一度お試しください。"
+    );
   }finally{
     isSending = false;
-
     confirmButton.disabled = false;
     confirmButton.textContent = "注文を確定する";
-
     updateSummary();
   }
 }
 
+/* ボタン操作 */
+document.getElementById("send").addEventListener("click",showConfirm);
 
-/* ボタン・画面操作 */
+document.getElementById("cancelOrder").addEventListener("click",()=>{
+  closeConfirm();
+});
 
-document.getElementById("send")
-  .addEventListener("click",showConfirm);
+document.getElementById("confirmOrder").addEventListener("click",submitOrder);
 
-document.getElementById("cancelOrder")
-  .addEventListener("click",()=>{
-    document.getElementById("confirmModal")
-      .classList.remove("show");
-  });
+document.getElementById("closeSuccess").addEventListener("click",()=>{
+  document.getElementById("successModal").classList.remove("show");
+});
 
-document.getElementById("confirmOrder")
-  .addEventListener("click",submitOrder);
+document.getElementById("clearRemembered").addEventListener("click",clearRemembered);
 
-document.getElementById("closeSuccess")
-  .addEventListener("click",()=>{
-    document.getElementById("successModal")
-      .classList.remove("show");
-  });
+/* モーダル背景を押したとき */
+document.getElementById("confirmModal").addEventListener("click",event=>{
+  if(event.target.id==="confirmModal") closeConfirm();
+});
 
-document.getElementById("clearRemembered")
-  .addEventListener("click",clearRemembered);
-
-
-/* モーダルの背景を押したとき */
-
-document.getElementById("confirmModal")
-  .addEventListener("click",event=>{
-    if(event.target.id==="confirmModal"){
-      event.currentTarget.classList.remove("show");
-    }
-  });
-
-document.getElementById("successModal")
-  .addEventListener("click",event=>{
-    if(event.target.id==="successModal"){
-      event.currentTarget.classList.remove("show");
-    }
-  });
-
+document.getElementById("successModal").addEventListener("click",event=>{
+  if(event.target.id==="successModal"){
+    event.currentTarget.classList.remove("show");
+  }
+});
 
 /* 初期起動 */
-
 renderMenu();
 updateSummary();
 renderRemembered();
