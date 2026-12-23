@@ -3,10 +3,12 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17243b">
 <title>ドリンク注文 管理画面</title>
+
 <style>
-:root {
+:root{
   --navy:#17243b;
   --purple:#6558c9;
   --bg:#f3f5f9;
@@ -17,229 +19,184 @@
   --red:#d94b59;
   --green:#23966b;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif
 }
-header {
-  background:var(--navy);
-  color:white;
-  padding:20px;
+header{background:var(--navy);color:white;padding:20px}
+.header-inner{
+  max-width:1200px;margin:auto;display:flex;
+  justify-content:space-between;align-items:center;gap:12px
 }
-.header-inner {
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+header h1{font-size:21px;margin:0}
+header p{margin:5px 0 0;color:#cbd3e2;font-size:13px}
+main{max-width:1200px;margin:24px auto;padding:0 16px 50px}
+.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:20px;margin-bottom:18px;
+  box-shadow:0 3px 12px #17243b08
 }
-header h1 { font-size:21px; margin:0; }
-header p { margin:5px 0 0; color:#cbd3e2; font-size:13px; }
-main {
-  max-width:1200px;
-  margin:24px auto;
-  padding:0 16px 50px;
+h2{font-size:18px;margin:0 0 15px}
+h3{font-size:15px;margin:0 0 10px}
+button,input,select{font:inherit}
+button{
+  border:0;border-radius:9px;padding:10px 14px;
+  cursor:pointer;background:var(--navy);color:white
 }
-.panel {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-  margin-bottom:18px;
-  box-shadow:0 3px 12px #17243b08;
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#edf0f6;color:var(--text)}
+button.purple{background:var(--purple)}
+button.red{background:var(--red)}
+button.green{background:var(--green)}
+button.small{padding:7px 10px;font-size:13px}
+input,select{
+  border:1px solid var(--border);border-radius:9px;
+  padding:10px 12px;background:white;color:var(--text);min-width:0
 }
-h2 { font-size:18px; margin:0 0 15px; }
-h3 { font-size:15px; margin:0 0 10px; }
-button, input, select {
-  font:inherit;
+input:focus,select:focus{
+  outline:2px solid #6558c933;border-color:var(--purple)
 }
-button {
-  border:0;
-  border-radius:9px;
-  padding:10px 14px;
-  cursor:pointer;
-  background:var(--navy);
-  color:white;
+.login{max-width:420px;margin:60px auto}
+.login input{width:100%;margin:7px 0 12px}
+.login button{width:100%}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.error{color:var(--red);font-size:13px;margin-top:10px}
+.success{color:var(--green);font-size:13px;margin-top:10px}
+.top-actions,.toolbar,.filters{
+  display:flex;align-items:center;flex-wrap:wrap;gap:9px
 }
-button:disabled { opacity:.45; cursor:not-allowed; }
-button.secondary { background:#edf0f6; color:var(--text); }
-button.purple { background:var(--purple); }
-button.red { background:var(--red); }
-button.green { background:var(--green); }
-button.small { padding:7px 10px; font-size:13px; }
-input, select {
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:10px 12px;
-  background:white;
-  color:var(--text);
-  min-width:0;
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px
 }
-input:focus, select:focus {
-  outline:2px solid #6558c933;
-  border-color:var(--purple);
+.stat{
+  padding:16px;border:1px solid var(--border);
+  border-radius:12px;background:#fafbfe
 }
-.login {
-  max-width:420px;
-  margin:60px auto;
+.stat-label{color:var(--muted);font-size:13px}
+.stat-number{font-size:27px;font-weight:750;margin-top:5px}
+.settings-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px
 }
-.login input { width:100%; margin:7px 0 12px; }
-.login button { width:100%; }
-.hidden { display:none !important; }
-.muted { color:var(--muted); font-size:13px; }
-.error { color:var(--red); font-size:13px; margin-top:10px; }
-.success { color:var(--green); font-size:13px; margin-top:10px; }
-.top-actions, .toolbar, .filters {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:9px;
+.setting-box{
+  border:1px solid var(--border);border-radius:12px;padding:15px
 }
-.top-actions button { white-space:nowrap; }
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
+.toggle-line{
+  display:flex;align-items:center;gap:10px;margin:10px 0
 }
-.stat {
-  padding:16px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#fafbfe;
+.toggle-line input{width:18px;height:18px}
+.drink-options{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
 }
-.stat-label { color:var(--muted); font-size:13px; }
-.stat-number { font-size:27px; font-weight:750; margin-top:5px; }
-.settings-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
+.drink-option{
+  display:flex;gap:8px;align-items:center;padding:9px;
+  background:#f7f8fb;border-radius:8px;font-size:14px
 }
-.setting-box {
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px;
+.drink-option input{width:17px;height:17px}
+.order-tools{
+  display:grid;grid-template-columns:minmax(180px,1fr) 170px 150px;
+  gap:9px;margin-bottom:15px
 }
-.toggle-line {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:10px 0;
+.order-tools input{width:100%}
+.order-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
 }
-.toggle-line input { width:18px; height:18px; }
-.drink-options {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
+.order-card{
+  border:1px solid var(--border);border-radius:12px;
+  padding:15px;background:white;min-width:0
 }
-.drink-option {
-  display:flex;
-  gap:8px;
-  align-items:center;
-  padding:9px;
-  background:#f7f8fb;
-  border-radius:8px;
-  font-size:14px;
+.order-card-top{
+  display:flex;justify-content:space-between;gap:10px;align-items:flex-start
 }
-.drink-option input { width:17px; height:17px; }
-.order-tools {
-  display:grid;
-  grid-template-columns:minmax(180px,1fr) 170px 150px;
-  gap:9px;
-  margin-bottom:15px;
+.order-number{font-weight:750;font-size:16px}
+.order-name{font-size:18px;font-weight:700;margin-top:7px}
+.order-time{color:var(--muted);font-size:12px;margin-top:3px}
+.order-items{
+  margin:12px 0;padding:11px;background:#f7f8fb;
+  border-radius:9px;font-size:14px;line-height:1.8
 }
-.order-tools input { width:100%; }
-.order-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+.status{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  font-size:12px;font-weight:700;white-space:nowrap
 }
-.order-card {
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px;
-  background:white;
-  min-width:0;
+.status-未対応{background:#fff0d8;color:#a76500}
+.status-準備中{background:#e9e7ff;color:#5144b1}
+.status-提供済み{background:#e0f5eb;color:#19734e}
+.order-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:8px;flex-wrap:wrap
 }
-.order-card-top {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:flex-start;
+.order-bottom select{max-width:145px}
+.order-check{width:18px;height:18px}
+.empty{
+  text-align:center;color:var(--muted);padding:35px 10px;grid-column:1/-1
 }
-.order-number { font-weight:750; font-size:16px; }
-.order-name { font-size:18px; font-weight:700; margin-top:7px; }
-.order-time { color:var(--muted); font-size:12px; margin-top:3px; }
-.order-items {
-  margin:12px 0;
-  padding:11px;
-  background:#f7f8fb;
-  border-radius:9px;
-  font-size:14px;
-  line-height:1.8;
+.drink-total-list{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px
 }
-.status {
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
+.drink-total{padding:12px;background:#f7f8fb;border-radius:9px}
+.drink-total strong{display:block;font-size:21px;margin-top:4px}
+#message{margin-bottom:12px}
+
+/* ドリンク管理 */
+.menu-editor{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
 }
-.status-未対応 { background:#fff0d8; color:#a76500; }
-.status-準備中 { background:#e9e7ff; color:#5144b1; }
-.status-提供済み { background:#e0f5eb; color:#19734e; }
-.order-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
+.menu-card{
+  border:1px solid var(--border);border-radius:12px;
+  padding:13px;display:grid;grid-template-columns:100px 1fr;gap:13px;
+  min-width:0
 }
-.order-bottom select { max-width:145px; }
-.order-check {
-  width:18px;
-  height:18px;
+.menu-image{
+  width:100px;height:100px;border-radius:10px;
+  object-fit:cover;background:#f0f2f6
 }
-.empty {
-  text-align:center;
-  color:var(--muted);
-  padding:35px 10px;
-  grid-column:1/-1;
+.image-placeholder{
+  width:100px;height:100px;border-radius:10px;
+  background:#f0f2f6;color:#8791a3;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:12px
 }
-.drink-total-list {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:9px;
+.menu-fields{min-width:0}
+.menu-fields input[type="text"]{width:100%;margin-bottom:8px}
+.menu-url{font-size:12px}
+.menu-actions{
+  display:flex;gap:7px;flex-wrap:wrap;margin-top:8px
 }
-.drink-total {
-  padding:12px;
-  background:#f7f8fb;
-  border-radius:9px;
+.menu-visible{
+  display:flex;align-items:center;gap:7px;font-size:13px;margin-top:5px
 }
-.drink-total strong { display:block; font-size:21px; margin-top:4px; }
-#message { margin-bottom:12px; }
-@media(max-width:750px) {
-  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .settings-grid { grid-template-columns:1fr; }
-  .order-list { grid-template-columns:1fr; }
-  .order-tools { grid-template-columns:1fr; }
-  .drink-total-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .header-inner { align-items:flex-start; }
-  header h1 { font-size:18px; }
+.menu-visible input{width:17px;height:17px}
+.add-menu-form{
+  display:grid;grid-template-columns:1fr 1fr auto;gap:9px;
+  margin-top:15px
+}
+.menu-note{
+  padding:12px;background:#f7f8fb;border-radius:9px;
+  font-size:13px;line-height:1.7;margin-bottom:15px
+}
+@media(max-width:750px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .settings-grid,.order-list,.menu-editor{grid-template-columns:1fr}
+  .order-tools,.add-menu-form{grid-template-columns:1fr}
+  .drink-total-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-inner{align-items:flex-start}
+  header h1{font-size:18px}
+}
+@media(max-width:390px){
+  .menu-card{grid-template-columns:76px 1fr}
+  .menu-image,.image-placeholder{width:76px;height:76px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <div class="header-inner">
     <div>
       <h1>ドリンク注文 管理画面</h1>
-      <p>注文状況・販売設定を管理できます</p>
+      <p>注文状況・販売設定・メニューを管理できます</p>
     </div>
     <div class="top-actions hidden" id="headerActions">
       <button class="secondary small" id="soundButton">通知音を有効にする</button>
@@ -249,439 +206,549 @@ input:focus, select:focus {
 </header>
 
 <main>
-  <section class="panel login" id="loginPanel">
-    <h2>管理者ログイン</h2>
-    <label for="email">メールアドレス</label>
-    <input id="email" type="email" autocomplete="username" placeholder="メールアドレス">
-    <label for="password">パスワード</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
-    <button id="loginButton">ログイン</button>
-    <p class="error" id="loginError"></p>
+<section class="panel login" id="loginPanel">
+  <h2>管理者ログイン</h2>
+  <label for="email">メールアドレス</label>
+  <input id="email" type="email" autocomplete="username" placeholder="メールアドレス">
+  <label for="password">パスワード</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
+  <button id="loginButton">ログイン</button>
+  <p class="error" id="loginError"></p>
+</section>
+
+<div id="dashboard" class="hidden">
+  <p id="message" class="muted">データを読み込んでいます...</p>
+
+  <section class="panel">
+    <h2>注文状況</h2>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">すべての注文</div><div class="stat-number" id="totalCount">0</div></div>
+      <div class="stat"><div class="stat-label">未対応</div><div class="stat-number" id="pendingCount">0</div></div>
+      <div class="stat"><div class="stat-label">準備中</div><div class="stat-number" id="preparingCount">0</div></div>
+      <div class="stat"><div class="stat-label">提供済み</div><div class="stat-number" id="doneCount">0</div></div>
+    </div>
   </section>
 
-  <div id="dashboard" class="hidden">
-    <p id="message" class="muted">データを読み込んでいます...</p>
+  <section class="panel">
+    <h2>ドリンクメニュー管理</h2>
+    <div class="menu-note">
+      ドリンク名・画像URL・表示状態を設定できます。<br>
+      画像はGitHubのimagesフォルダなどに保存し、その画像URLを登録してください。<br>
+      画像URLの例：<code>https://pon-web2727.github.io/karaoke-drink/images/cola.jpg</code>
+    </div>
 
-    <section class="panel">
-      <h2>注文状況</h2>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-label">すべての注文</div>
-          <div class="stat-number" id="totalCount">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">未対応</div>
-          <div class="stat-number" id="pendingCount">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">準備中</div>
-          <div class="stat-number" id="preparingCount">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">提供済み</div>
-          <div class="stat-number" id="doneCount">0</div>
-        </div>
-      </div>
-    </section>
+    <div id="menuEditor" class="menu-editor">
+      <div class="empty">メニューを読み込んでいます...</div>
+    </div>
 
-    <section class="panel">
-      <h2>注文受付・販売設定</h2>
-      <div class="settings-grid">
-        <div class="setting-box">
-          <h3>注文受付</h3>
-          <label class="toggle-line">
-            <input type="checkbox" id="acceptingOrders">
-            <span>注文を受け付ける</span>
-          </label>
-          <p class="muted">オフにすると、お客様側から新しい注文ができなくなります。</p>
-          <button class="purple" id="saveAcceptingButton">受付設定を保存</button>
-        </div>
-        <div class="setting-box">
-          <h3>売り切れ設定</h3>
-          <p class="muted">チェックしたドリンクはお客様側で注文できなくなります。</p>
-          <div class="drink-options" id="soldOutOptions"></div>
-          <button class="purple" id="saveSoldOutButton" style="margin-top:12px">売り切れ設定を保存</button>
-        </div>
-      </div>
-      <p id="settingsMessage" class="muted"></p>
-    </section>
+    <h3 style="margin-top:22px">新しいドリンクを追加</h3>
+    <div class="add-menu-form">
+      <input id="newDrinkName" type="text" maxlength="30" placeholder="ドリンク名">
+      <input id="newDrinkImage" type="url" placeholder="画像URL（省略可）">
+      <button class="purple" id="addDrinkButton">追加する</button>
+    </div>
+    <p id="menuMessage" class="muted"></p>
+    <button class="green" id="saveMenuButton">メニュー設定を保存</button>
+  </section>
 
-    <section class="panel">
-      <h2>ドリンク別 注文数</h2>
-      <p class="muted">現在読み込まれている全注文の数量です。提供済みも含みます。</p>
-      <div class="drink-total-list" id="drinkTotals"></div>
-    </section>
+  <section class="panel">
+    <h2>注文受付・販売設定</h2>
+    <div class="settings-grid">
+      <div class="setting-box">
+        <h3>注文受付</h3>
+        <label class="toggle-line">
+          <input type="checkbox" id="acceptingOrders">
+          <span>注文を受け付ける</span>
+        </label>
+        <p class="muted">オフにすると、お客様側から新しい注文ができなくなります。</p>
+        <button class="purple" id="saveAcceptingButton">受付設定を保存</button>
+      </div>
+      <div class="setting-box">
+        <h3>売り切れ設定</h3>
+        <p class="muted">チェックしたドリンクはお客様側で注文できなくなります。</p>
+        <div class="drink-options" id="soldOutOptions"></div>
+        <button class="purple" id="saveSoldOutButton" style="margin-top:12px">売り切れ設定を保存</button>
+      </div>
+    </div>
+    <p id="settingsMessage" class="muted"></p>
+  </section>
 
-    <section class="panel">
-      <h2>注文一覧</h2>
-      <div class="order-tools">
-        <input id="searchInput" type="search" placeholder="名前・注文番号・ドリンクで検索">
-        <select id="statusFilter">
-          <option value="すべて">すべての状態</option>
-          <option value="未対応">未対応</option>
-          <option value="準備中">準備中</option>
-          <option value="提供済み">提供済み（履歴）</option>
-        </select>
-        <select id="sortSelect">
-          <option value="newest">新しい順</option>
-          <option value="oldest">古い順</option>
-        </select>
-      </div>
+  <section class="panel">
+    <h2>ドリンク別 注文数</h2>
+    <p class="muted">現在読み込まれている全注文の数量です。提供済みも含みます。</p>
+    <div class="drink-total-list" id="drinkTotals"></div>
+  </section>
 
-      <div class="toolbar" style="margin-bottom:14px">
-        <button class="secondary small" id="selectVisibleButton">表示中を選択</button>
-        <button class="secondary small" id="clearSelectionButton">選択解除</button>
-        <button class="red small" id="deleteSelectedButton">選択した注文を削除（0件）</button>
-        <button class="purple small" id="csvButton">表示中の注文をCSV出力</button>
-      </div>
-      <div class="muted" id="resultCount"></div>
-      <div class="order-list" id="orderList">
-        <div class="empty">注文を読み込んでいます...</div>
-      </div>
-    </section>
-  </div>
+  <section class="panel">
+    <h2>注文一覧</h2>
+    <div class="order-tools">
+      <input id="searchInput" type="search" placeholder="名前・注文番号・ドリンクで検索">
+      <select id="statusFilter">
+        <option value="すべて">すべての状態</option>
+        <option value="未対応">未対応</option>
+        <option value="準備中">準備中</option>
+        <option value="提供済み">提供済み（履歴）</option>
+      </select>
+      <select id="sortSelect">
+        <option value="newest">新しい順</option>
+        <option value="oldest">古い順</option>
+      </select>
+    </div>
+    <div class="toolbar" style="margin-bottom:14px">
+      <button class="secondary small" id="selectVisibleButton">表示中を選択</button>
+      <button class="secondary small" id="clearSelectionButton">選択解除</button>
+      <button class="red small" id="deleteSelectedButton">選択した注文を削除（0件）</button>
+      <button class="purple small" id="csvButton">表示中の注文をCSV出力</button>
+    </div>
+    <div class="muted" id="resultCount"></div>
+    <div class="order-list" id="orderList">
+      <div class="empty">注文を読み込んでいます...</div>
+    </div>
+  </section>
+</div>
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
-  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+  getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
-  getFirestore, collection, onSnapshot, doc, updateDoc,
-  deleteDoc, query, orderBy, setDoc, serverTimestamp, writeBatch
+  getFirestore,collection,onSnapshot,doc,updateDoc,deleteDoc,
+  query,orderBy,setDoc,serverTimestamp,writeBatch
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
-  authDomain: "karaoke-drink-3eab2.firebaseapp.com",
-  projectId: "karaoke-drink-3eab2",
-  storageBucket: "karaoke-drink-3eab2.firebasestorage.app",
-  messagingSenderId: "913430779630",
-  appId: "1:913430779630:web:5d6a15eea6c62f8c7d85ff",
-  measurementId: "G-FB3MP95HNT"
+const firebaseConfig={
+  apiKey:"AIzaSyD_RK_i7JdvN5JFuiInax9bcYy3D18kMrI",
+  authDomain:"karaoke-drink-3eab2.firebaseapp.com",
+  projectId:"karaoke-drink-3eab2",
+  storageBucket:"karaoke-drink-3eab2.firebasestorage.app",
+  messagingSenderId:"913430779630",
+  appId:"1:913430779630:web:5d6a15eea6c62f8c7d85ff",
+  measurementId:"G-FB3MP95HNT"
 };
 
-const ADMIN_UIDS = [
+const ADMIN_UIDS=[
   "zbKCwOhDpUfm9Vre8Z8ytLU2Ke42",
   "T4XG1BS0J7fLo8sR2kLTQMSlJ9w2"
 ];
 
-const DRINKS = [
-  "コーラ 🥤",
-  "オレンジジュース 🍊",
-  "カルピス 🥛",
-  "麦茶 🍵",
-  "緑茶 🍃",
-  "水 💧",
-  "サイダー 🫧",
-  "ホットコーヒー ☕"
+const DEFAULT_MENU=[
+  {id:"cola",name:"コーラ",imageUrl:"",visible:true},
+  {id:"orange",name:"オレンジジュース",imageUrl:"",visible:true},
+  {id:"calpis",name:"カルピス",imageUrl:"",visible:true},
+  {id:"mugicha",name:"麦茶",imageUrl:"",visible:true},
+  {id:"green-tea",name:"緑茶",imageUrl:"",visible:true},
+  {id:"water",name:"水",imageUrl:"",visible:true},
+  {id:"cider",name:"サイダー",imageUrl:"",visible:true},
+  {id:"coffee",name:"ホットコーヒー",imageUrl:"",visible:true}
 ];
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-let orders = [];
-let settings = {
-  acceptingOrders: true,
-  soldOut: []
+const LEGACY_NAMES={
+  "コーラ":"コーラ 🥤",
+  "オレンジジュース":"オレンジジュース 🍊",
+  "カルピス":"カルピス 🥛",
+  "麦茶":"麦茶 🍵",
+  "緑茶":"緑茶 🍃",
+  "水":"水 💧",
+  "サイダー":"サイダー 🫧",
+  "ホットコーヒー":"ホットコーヒー ☕"
 };
-let selectedIds = new Set();
-let unsubscribeOrders = null;
-let unsubscribeSettings = null;
-let hasLoadedOrders = false;
-let soundEnabled = false;
-let audioContext = null;
 
-function showMessage(text, type = "muted") {
-  $("message").textContent = text;
-  $("message").className = type;
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+
+let orders=[];
+let menu=DEFAULT_MENU.map(item=>({...item}));
+let settings={acceptingOrders:true,soldOut:[]};
+let selectedIds=new Set();
+let unsubscribeOrders=null;
+let unsubscribeSettings=null;
+let hasLoadedOrders=false;
+let soundEnabled=false;
+let audioContext=null;
+
+function showMessage(text,type="muted"){
+  $("message").textContent=text;
+  $("message").className=type;
 }
-
-function showSettingsMessage(text, type = "muted") {
-  $("settingsMessage").textContent = text;
-  $("settingsMessage").className = type;
+function showSettingsMessage(text,type="muted"){
+  $("settingsMessage").textContent=text;
+  $("settingsMessage").className=type;
 }
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
+function showMenuMessage(text,type="muted"){
+  $("menuMessage").textContent=text;
+  $("menuMessage").className=type;
+}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
-
-function formatDate(value) {
-  if (!value) return "日時不明";
-  const date = value.toDate ? value.toDate() : new Date(value);
-  if (Number.isNaN(date.getTime())) return "日時不明";
-  return date.toLocaleString("ja-JP");
+function formatDate(value){
+  if(!value)return "日時不明";
+  const date=value.toDate?value.toDate():new Date(value);
+  return Number.isNaN(date.getTime())?"日時不明":date.toLocaleString("ja-JP");
+}
+function makeId(){
+  return "drink-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+}
+function normalizeMenu(value){
+  if(!Array.isArray(value))return DEFAULT_MENU.map(item=>({...item}));
+  return value.filter(item=>item&&typeof item.name==="string").map((item,index)=>({
+    id:String(item.id||makeId()),
+    name:String(item.name).slice(0,30),
+    imageUrl:typeof item.imageUrl==="string"?item.imageUrl:"",
+    visible:item.visible!==false
+  }));
+}
+function safeImageUrl(value){
+  try{
+    const url=new URL(value);
+    return url.protocol==="https:"||url.protocol==="http:"?url.href:"";
+  }catch{return "";}
 }
 
-function playNotification() {
-  if (!soundEnabled || !audioContext) return;
-  try {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(880, audioContext.currentTime);
-    oscillator.frequency.setValueAtTime(1174, audioContext.currentTime + 0.13);
-    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.18, audioContext.currentTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.35);
+/* 通知音 */
+function playNotification(){
+  if(!soundEnabled||!audioContext)return;
+  try{
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    oscillator.type="sine";
+    oscillator.frequency.setValueAtTime(880,audioContext.currentTime);
+    oscillator.frequency.setValueAtTime(1174,audioContext.currentTime+0.13);
+    gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.18,audioContext.currentTime+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.35);
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
     oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.36);
-  } catch (error) {
-    console.warn("通知音を再生できませんでした", error);
-  }
+    oscillator.stop(audioContext.currentTime+0.36);
+  }catch(error){console.warn(error);}
 }
-
-$("soundButton").addEventListener("click", async () => {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) {
-      alert("このブラウザでは通知音を利用できません。");
-      return;
-    }
-    if (!audioContext) audioContext = new AudioContextClass();
-    if (audioContext.state === "suspended") await audioContext.resume();
-    soundEnabled = true;
-    $("soundButton").textContent = "通知音：有効";
+$("soundButton").addEventListener("click",async()=>{
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass){alert("このブラウザでは通知音を利用できません。");return;}
+    if(!audioContext)audioContext=new AudioContextClass();
+    if(audioContext.state==="suspended")await audioContext.resume();
+    soundEnabled=true;
+    $("soundButton").textContent="通知音：有効";
     playNotification();
-  } catch (error) {
-    alert("通知音を有効にできませんでした。");
-  }
+  }catch{alert("通知音を有効にできませんでした。");}
 });
 
-$("loginButton").addEventListener("click", async () => {
-  $("loginError").textContent = "";
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  if (!email || !password) {
-    $("loginError").textContent = "メールアドレスとパスワードを入力してください。";
+/* ログイン */
+$("loginButton").addEventListener("click",async()=>{
+  $("loginError").textContent="";
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email||!password){
+    $("loginError").textContent="メールアドレスとパスワードを入力してください。";
     return;
   }
-  $("loginButton").disabled = true;
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch (error) {
-    $("loginError").textContent = "ログインできませんでした。入力内容を確認してください。";
-  } finally {
-    $("loginButton").disabled = false;
-  }
+  $("loginButton").disabled=true;
+  try{await signInWithEmailAndPassword(auth,email,password);}
+  catch(error){
+    console.error(error);
+    $("loginError").textContent="ログインできませんでした。入力内容を確認してください。";
+  }finally{$("loginButton").disabled=false;}
 });
-
-$("password").addEventListener("keydown", event => {
-  if (event.key === "Enter") $("loginButton").click();
+$("password").addEventListener("keydown",event=>{
+  if(event.key==="Enter")$("loginButton").click();
 });
+$("logoutButton").addEventListener("click",()=>signOut(auth));
 
-$("logoutButton").addEventListener("click", async () => {
-  await signOut(auth);
-});
-
-function stopListeners() {
-  if (unsubscribeOrders) unsubscribeOrders();
-  if (unsubscribeSettings) unsubscribeSettings();
-  unsubscribeOrders = null;
-  unsubscribeSettings = null;
+function stopListeners(){
+  if(unsubscribeOrders)unsubscribeOrders();
+  if(unsubscribeSettings)unsubscribeSettings();
+  unsubscribeOrders=null;
+  unsubscribeSettings=null;
 }
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth,user=>{
   stopListeners();
-
-  if (!user) {
+  if(!user){
     $("loginPanel").classList.remove("hidden");
     $("dashboard").classList.add("hidden");
     $("headerActions").classList.add("hidden");
     return;
   }
-
-  if (!ADMIN_UIDS.includes(user.uid)) {
-    $("loginError").textContent = "このアカウントには管理者権限がありません。";
+  if(!ADMIN_UIDS.includes(user.uid)){
+    $("loginError").textContent="このアカウントには管理者権限がありません。";
     signOut(auth);
     return;
   }
-
   $("loginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   $("headerActions").classList.remove("hidden");
   showMessage("データを読み込んでいます...");
-
   startOrderListener();
   startSettingsListener();
 });
 
-function startOrderListener() {
-  const ordersQuery = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-
-  unsubscribeOrders = onSnapshot(ordersQuery, snapshot => {
-    const newOrderAdded = hasLoadedOrders &&
-      snapshot.docChanges().some(change => change.type === "added");
-
-    orders = snapshot.docs.map(orderDoc => ({
-      id: orderDoc.id,
-      ...orderDoc.data()
-    }));
-
-    if (newOrderAdded) {
+/* 注文データ */
+function startOrderListener(){
+  const ordersQuery=query(collection(db,"orders"),orderBy("createdAt","desc"));
+  unsubscribeOrders=onSnapshot(ordersQuery,snapshot=>{
+    const newOrderAdded=hasLoadedOrders&&snapshot.docChanges().some(change=>change.type==="added");
+    orders=snapshot.docs.map(orderDoc=>({id:orderDoc.id,...orderDoc.data()}));
+    if(newOrderAdded){
       playNotification();
-      showMessage("新しい注文が入りました！", "success");
-    } else {
-      showMessage("注文データを更新しました。", "success");
-    }
-
-    hasLoadedOrders = true;
+      showMessage("新しい注文が入りました！","success");
+    }else showMessage("注文データを更新しました。","success");
+    hasLoadedOrders=true;
     renderAll();
-  }, error => {
+  },error=>{
     console.error(error);
-    showMessage("注文データを読み込めませんでした。Firestoreのルールや接続を確認してください。", "error");
+    showMessage("注文データを読み込めませんでした。Firestoreのルールや接続を確認してください。","error");
   });
 }
 
-function startSettingsListener() {
-  unsubscribeSettings = onSnapshot(doc(db, "settings", "main"), snapshot => {
-    if (snapshot.exists()) {
-      const data = snapshot.data();
-      settings = {
-        acceptingOrders: data.acceptingOrders !== false,
-        soldOut: Array.isArray(data.soldOut) ? data.soldOut : []
+/* 設定データ */
+function startSettingsListener(){
+  unsubscribeSettings=onSnapshot(doc(db,"settings","main"),snapshot=>{
+    if(snapshot.exists()){
+      const data=snapshot.data();
+      settings={
+        acceptingOrders:data.acceptingOrders!==false,
+        soldOut:Array.isArray(data.soldOut)?data.soldOut:[]
       };
-    } else {
-      settings = { acceptingOrders: true, soldOut: [] };
+      menu=normalizeMenu(data.menu);
+    }else{
+      settings={acceptingOrders:true,soldOut:[]};
+      menu=DEFAULT_MENU.map(item=>({...item}));
     }
     renderSettings();
-  }, error => {
+    renderMenu();
+    renderDrinkTotals();
+  },error=>{
     console.error(error);
-    showSettingsMessage("販売設定を読み込めませんでした。", "error");
+    showSettingsMessage("販売設定を読み込めませんでした。","error");
   });
 }
 
-function renderAll() {
+function renderAll(){
   renderStats();
   renderDrinkTotals();
   renderOrders();
 }
-
-function renderStats() {
-  $("totalCount").textContent = orders.length;
-  $("pendingCount").textContent = orders.filter(o => o.status === "未対応").length;
-  $("preparingCount").textContent = orders.filter(o => o.status === "準備中").length;
-  $("doneCount").textContent = orders.filter(o => o.status === "提供済み").length;
+function renderStats(){
+  $("totalCount").textContent=orders.length;
+  $("pendingCount").textContent=orders.filter(o=>o.status==="未対応").length;
+  $("preparingCount").textContent=orders.filter(o=>o.status==="準備中").length;
+  $("doneCount").textContent=orders.filter(o=>o.status==="提供済み").length;
 }
 
-function renderSettings() {
-  $("acceptingOrders").checked = settings.acceptingOrders;
-  $("soldOutOptions").innerHTML = DRINKS.map((drink, index) => {
-    const checked = settings.soldOut.includes(drink);
+/* ドリンクメニュー */
+function renderMenu(){
+  const editor=$("menuEditor");
+  if(menu.length===0){
+    editor.innerHTML='<div class="empty">ドリンクがありません。新しいドリンクを追加してください。</div>';
+    return;
+  }
+
+  editor.innerHTML=menu.map(item=>{
+    const image=safeImageUrl(item.imageUrl);
+    const imageHTML=image
+      ?`<img class="menu-image" src="${escapeHTML(image)}" alt="" onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>画像を表示<br>できません</div>'">`
+      :'<div class="image-placeholder">画像未設定</div>';
+
+    return `
+      <div class="menu-card" data-id="${escapeHTML(item.id)}">
+        <div>${imageHTML}</div>
+        <div class="menu-fields">
+          <input class="menu-name" type="text" maxlength="30"
+            value="${escapeHTML(item.name)}" aria-label="ドリンク名">
+          <input class="menu-url menu-image-url" type="url"
+            value="${escapeHTML(item.imageUrl)}" placeholder="画像URL" aria-label="画像URL">
+          <label class="menu-visible">
+            <input type="checkbox" class="menu-visible-check" ${item.visible?"checked":""}>
+            注文画面に表示する
+          </label>
+          <div class="menu-actions">
+            <button class="secondary small preview-image">画像確認</button>
+            <button class="red small remove-menu">削除</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  editor.querySelectorAll(".preview-image").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const card=button.closest(".menu-card");
+      const url=safeImageUrl(card.querySelector(".menu-image-url").value.trim());
+      if(!url){alert("有効な画像URLを入力してください。");return;}
+      window.open(url,"_blank","noopener,noreferrer");
+    });
+  });
+
+  editor.querySelectorAll(".remove-menu").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const card=button.closest(".menu-card");
+      const id=card.dataset.id;
+      const item=menu.find(entry=>entry.id===id);
+      if(!item)return;
+      if(!confirm(`「${item.name}」をメニューから削除しますか？\n過去の注文履歴は削除されません。`))return;
+      menu=menu.filter(entry=>entry.id!==id);
+      renderMenu();
+      showMenuMessage("削除しました。最後に「メニュー設定を保存」を押してください。");
+    });
+  });
+}
+
+$("addDrinkButton").addEventListener("click",()=>{
+  const name=$("newDrinkName").value.trim();
+  const imageUrl=$("newDrinkImage").value.trim();
+
+  if(!name){alert("ドリンク名を入力してください。");return;}
+  if(menu.some(item=>item.name===name)){
+    alert("同じ名前のドリンクが既にあります。");return;
+  }
+  if(imageUrl&&!safeImageUrl(imageUrl)){
+    alert("画像URLは http:// または https:// から始まるURLを入力してください。");return;
+  }
+
+  menu.push({id:makeId(),name,imageUrl,visible:true});
+  $("newDrinkName").value="";
+  $("newDrinkImage").value="";
+  renderMenu();
+  showMenuMessage("ドリンクを追加しました。最後に保存してください。");
+});
+
+$("saveMenuButton").addEventListener("click",async()=>{
+  const cards=[...$("menuEditor").querySelectorAll(".menu-card")];
+  const updated=[];
+  for(const card of cards){
+    const id=card.dataset.id;
+    const old=menu.find(item=>item.id===id);
+    if(!old)continue;
+    const name=card.querySelector(".menu-name").value.trim();
+    const imageUrl=card.querySelector(".menu-image-url").value.trim();
+    const visible=card.querySelector(".menu-visible-check").checked;
+    if(!name){alert("ドリンク名が空欄の項目があります。");return;}
+    if(imageUrl&&!safeImageUrl(imageUrl)){
+      alert(`「${name}」の画像URLが正しくありません。`);return;
+    }
+    updated.push({id,name,imageUrl,visible});
+  }
+  if(updated.length!==cards.length)return;
+
+  if(new Set(updated.map(item=>item.name)).size!==updated.length){
+    alert("ドリンク名が重複しています。名前を変更してください。");return;
+  }
+
+  $("saveMenuButton").disabled=true;
+  showMenuMessage("保存しています...");
+  try{
+    await setDoc(doc(db,"settings","main"),{
+      menu:updated,
+      updatedAt:serverTimestamp()
+    },{merge:true});
+    menu=updated;
+    renderMenu();
+    showMenuMessage("メニューを保存しました。","success");
+  }catch(error){
+    console.error(error);
+    showMenuMessage("保存できませんでした。ログイン状態やFirestoreのルールを確認してください。","error");
+  }finally{$("saveMenuButton").disabled=false;}
+});
+
+/* 販売設定 */
+function renderSettings(){
+  $("acceptingOrders").checked=settings.acceptingOrders;
+  $("soldOutOptions").innerHTML=menu.map(item=>{
+    const oldName=LEGACY_NAMES[item.name];
+    const checked=settings.soldOut.includes(item.name)||
+      (oldName&&settings.soldOut.includes(oldName));
     return `
       <label class="drink-option">
-        <input type="checkbox" class="sold-out-checkbox" value="${escapeHTML(drink)}" ${checked ? "checked" : ""}>
-        <span>${escapeHTML(drink)}</span>
+        <input type="checkbox" class="sold-out-checkbox"
+          value="${escapeHTML(item.name)}" ${checked?"checked":""}>
+        <span>${escapeHTML(item.name)}</span>
       </label>
     `;
   }).join("");
 }
-
-async function saveSettings(patch) {
+async function saveSettings(patch){
   showSettingsMessage("保存しています...");
-  try {
-    await setDoc(doc(db, "settings", "main"), {
-      ...patch,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-    showSettingsMessage("設定を保存しました。", "success");
-  } catch (error) {
+  try{
+    await setDoc(doc(db,"settings","main"),{
+      ...patch,updatedAt:serverTimestamp()
+    },{merge:true});
+    showSettingsMessage("設定を保存しました。","success");
+  }catch(error){
     console.error(error);
-    showSettingsMessage("保存できませんでした。ログイン状態やFirestoreのルールを確認してください。", "error");
+    showSettingsMessage("保存できませんでした。ログイン状態やFirestoreのルールを確認してください。","error");
   }
 }
-
-$("saveAcceptingButton").addEventListener("click", () => {
-  saveSettings({ acceptingOrders: $("acceptingOrders").checked });
+$("saveAcceptingButton").addEventListener("click",()=>{
+  saveSettings({acceptingOrders:$("acceptingOrders").checked});
+});
+$("saveSoldOutButton").addEventListener("click",()=>{
+  const soldOut=[...document.querySelectorAll(".sold-out-checkbox:checked")]
+    .map(input=>input.value);
+  saveSettings({soldOut});
 });
 
-$("saveSoldOutButton").addEventListener("click", () => {
-  const soldOut = [...document.querySelectorAll(".sold-out-checkbox:checked")]
-    .map(input => input.value);
-  saveSettings({ soldOut });
-});
-
-function getFilteredOrders() {
-  const keyword = $("searchInput").value.trim().toLowerCase();
-  const status = $("statusFilter").value;
-  const sort = $("sortSelect").value;
-
-  let result = orders.filter(order => {
-    const itemsText = Array.isArray(order.items)
-      ? order.items.map(item => item.name || "").join(" ")
-      : "";
-
-    const searchable = [
-      order.name || "",
-      order.orderNumber || "",
-      itemsText
-    ].join(" ").toLowerCase();
-
-    const matchesKeyword = !keyword || searchable.includes(keyword);
-    const matchesStatus = status === "すべて" || order.status === status;
-    return matchesKeyword && matchesStatus;
+/* 注文検索 */
+function getFilteredOrders(){
+  const keyword=$("searchInput").value.trim().toLowerCase();
+  const status=$("statusFilter").value;
+  const sort=$("sortSelect").value;
+  let result=orders.filter(order=>{
+    const itemsText=Array.isArray(order.items)
+      ?order.items.map(item=>item.name||"").join(" "):"";
+    const searchable=[order.name||"",order.orderNumber||"",itemsText].join(" ").toLowerCase();
+    return (!keyword||searchable.includes(keyword))&&
+      (status==="すべて"||order.status===status);
   });
-
-  result.sort((a, b) => {
-    const aTime = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-    const bTime = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-    return sort === "oldest" ? aTime - bTime : bTime - aTime;
+  result.sort((a,b)=>{
+    const aTime=a.createdAt?.toMillis?a.createdAt.toMillis():0;
+    const bTime=b.createdAt?.toMillis?b.createdAt.toMillis():0;
+    return sort==="oldest"?aTime-bTime:bTime-aTime;
   });
-
   return result;
 }
 
-function renderOrders() {
-  const list = $("orderList");
-  const filtered = getFilteredOrders();
-
-  $("resultCount").textContent = `表示中：${filtered.length}件 / 全${orders.length}件`;
-  $("deleteSelectedButton").textContent = `選択した注文を削除（${selectedIds.size}件）`;
-
-  if (filtered.length === 0) {
-    list.innerHTML = '<div class="empty">該当する注文はありません。</div>';
+function renderOrders(){
+  const list=$("orderList");
+  const filtered=getFilteredOrders();
+  $("resultCount").textContent=`表示中：${filtered.length}件 / 全${orders.length}件`;
+  $("deleteSelectedButton").textContent=`選択した注文を削除（${selectedIds.size}件）`;
+  if(filtered.length===0){
+    list.innerHTML='<div class="empty">該当する注文はありません。</div>';
     return;
   }
 
-  list.innerHTML = filtered.map(order => {
-    const items = Array.isArray(order.items) ? order.items : [];
-    const itemsHTML = items.map(item =>
-      `${escapeHTML(item.name)} × ${Number(item.quantity) || 0}`
+  list.innerHTML=filtered.map(order=>{
+    const items=Array.isArray(order.items)?order.items:[];
+    const itemsHTML=items.map(item=>
+      `${escapeHTML(item.name)} × ${Number(item.quantity)||0}`
     ).join("<br>");
-
-    const status = ["未対応", "準備中", "提供済み"].includes(order.status)
-      ? order.status : "未対応";
-
+    const status=["未対応","準備中","提供済み"].includes(order.status)?order.status:"未対応";
     return `
       <article class="order-card">
         <div class="order-card-top">
           <label style="display:flex;gap:8px;align-items:center">
             <input type="checkbox" class="order-check" data-id="${escapeHTML(order.id)}"
-              ${selectedIds.has(order.id) ? "checked" : ""}>
-            <span class="order-number">#${escapeHTML(order.orderNumber || "番号なし")}</span>
+              ${selectedIds.has(order.id)?"checked":""}>
+            <span class="order-number">#${escapeHTML(order.orderNumber||"番号なし")}</span>
           </label>
           <span class="status status-${status}">${status}</span>
         </div>
-        <div class="order-name">${escapeHTML(order.name || "名前なし")}</div>
+        <div class="order-name">${escapeHTML(order.name||"名前なし")}</div>
         <div class="order-time">${escapeHTML(formatDate(order.createdAt))}</div>
-        <div class="order-items">${itemsHTML || "商品情報なし"}</div>
+        <div class="order-items">${itemsHTML||"商品情報なし"}</div>
         <div class="order-bottom">
           <select class="status-select" data-id="${escapeHTML(order.id)}">
-            <option value="未対応" ${status === "未対応" ? "selected" : ""}>未対応</option>
-            <option value="準備中" ${status === "準備中" ? "selected" : ""}>準備中</option>
-            <option value="提供済み" ${status === "提供済み" ? "selected" : ""}>提供済み</option>
+            <option value="未対応" ${status==="未対応"?"selected":""}>未対応</option>
+            <option value="準備中" ${status==="準備中"?"selected":""}>準備中</option>
+            <option value="提供済み" ${status==="提供済み"?"selected":""}>提供済み</option>
           </select>
           <button class="red small delete-one" data-id="${escapeHTML(order.id)}">この注文を削除</button>
         </div>
@@ -689,136 +756,113 @@ function renderOrders() {
     `;
   }).join("");
 
-  list.querySelectorAll(".order-check").forEach(input => {
-    input.addEventListener("change", () => {
-      if (input.checked) selectedIds.add(input.dataset.id);
+  list.querySelectorAll(".order-check").forEach(input=>{
+    input.addEventListener("change",()=>{
+      if(input.checked)selectedIds.add(input.dataset.id);
       else selectedIds.delete(input.dataset.id);
-      $("deleteSelectedButton").textContent = `選択した注文を削除（${selectedIds.size}件）`;
+      $("deleteSelectedButton").textContent=`選択した注文を削除（${selectedIds.size}件）`;
     });
   });
 
-  list.querySelectorAll(".status-select").forEach(select => {
-    select.addEventListener("change", async () => {
-      try {
-        await updateDoc(doc(db, "orders", select.dataset.id), {
-          status: select.value
-        });
-        showMessage("注文状態を変更しました。", "success");
-      } catch (error) {
-        console.error(error);
-        alert("状態を変更できませんでした。");
+  list.querySelectorAll(".status-select").forEach(select=>{
+    select.addEventListener("change",async()=>{
+      try{
+        await updateDoc(doc(db,"orders",select.dataset.id),{status:select.value});
+        showMessage("注文状態を変更しました。","success");
+      }catch(error){
+        console.error(error);alert("状態を変更できませんでした。");
       }
     });
   });
 
-  list.querySelectorAll(".delete-one").forEach(button => {
-    button.addEventListener("click", async () => {
-      const order = orders.find(item => item.id === button.dataset.id);
-      const number = order?.orderNumber || "この注文";
-      if (!confirm(`${number} を削除しますか？\n削除した注文は元に戻せません。`)) return;
-
-      try {
-        await deleteDoc(doc(db, "orders", button.dataset.id));
+  list.querySelectorAll(".delete-one").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      const order=orders.find(item=>item.id===button.dataset.id);
+      const number=order?.orderNumber||"この注文";
+      if(!confirm(`${number} を削除しますか？\n削除した注文は元に戻せません。`))return;
+      try{
+        await deleteDoc(doc(db,"orders",button.dataset.id));
         selectedIds.delete(button.dataset.id);
-        showMessage("注文を削除しました。", "success");
-      } catch (error) {
-        console.error(error);
-        alert("削除できませんでした。");
+        showMessage("注文を削除しました。","success");
+      }catch(error){
+        console.error(error);alert("削除できませんでした。");
       }
     });
   });
 }
 
-function renderDrinkTotals() {
-  const totals = {};
-  DRINKS.forEach(drink => totals[drink] = 0);
-
-  orders.forEach(order => {
-    if (!Array.isArray(order.items)) return;
-    order.items.forEach(item => {
-      const name = item.name;
-      const quantity = Number(item.quantity) || 0;
-      if (name in totals) totals[name] += quantity;
-      else totals[name] = quantity;
+/* ドリンク別注文数 */
+function renderDrinkTotals(){
+  const totals={};
+  menu.forEach(item=>totals[item.name]=0);
+  orders.forEach(order=>{
+    if(!Array.isArray(order.items))return;
+    order.items.forEach(item=>{
+      const name=item.name;
+      const quantity=Number(item.quantity)||0;
+      if(name in totals)totals[name]+=quantity;
+      else totals[name]=quantity;
     });
   });
-
-  $("drinkTotals").innerHTML = Object.entries(totals).map(([name, count]) => `
+  $("drinkTotals").innerHTML=Object.entries(totals).map(([name,count])=>`
     <div class="drink-total">
       <span>${escapeHTML(name)}</span>
       <strong>${count}杯</strong>
     </div>
-  `).join("");
+  `).join("")||'<div class="empty">注文データがありません。</div>';
 }
 
-$("searchInput").addEventListener("input", renderOrders);
-$("statusFilter").addEventListener("change", renderOrders);
-$("sortSelect").addEventListener("change", renderOrders);
+$("searchInput").addEventListener("input",renderOrders);
+$("statusFilter").addEventListener("change",renderOrders);
+$("sortSelect").addEventListener("change",renderOrders);
 
-$("selectVisibleButton").addEventListener("click", () => {
-  getFilteredOrders().forEach(order => selectedIds.add(order.id));
+$("selectVisibleButton").addEventListener("click",()=>{
+  getFilteredOrders().forEach(order=>selectedIds.add(order.id));
   renderOrders();
 });
-
-$("clearSelectionButton").addEventListener("click", () => {
-  selectedIds.clear();
-  renderOrders();
+$("clearSelectionButton").addEventListener("click",()=>{
+  selectedIds.clear();renderOrders();
 });
-
-$("deleteSelectedButton").addEventListener("click", async () => {
-  const ids = [...selectedIds].filter(id => orders.some(order => order.id === id));
-  if (ids.length === 0) {
-    alert("削除する注文を選択してください。");
-    return;
-  }
-
-  if (!confirm(`${ids.length}件の注文を削除しますか？\n削除した注文は元に戻せません。`)) return;
-
-  try {
-    for (let i = 0; i < ids.length; i += 450) {
-      const batch = writeBatch(db);
-      ids.slice(i, i + 450).forEach(id => {
-        batch.delete(doc(db, "orders", id));
-      });
+$("deleteSelectedButton").addEventListener("click",async()=>{
+  const ids=[...selectedIds].filter(id=>orders.some(order=>order.id===id));
+  if(ids.length===0){alert("削除する注文を選択してください。");return;}
+  if(!confirm(`${ids.length}件の注文を削除しますか？\n削除した注文は元に戻せません。`))return;
+  try{
+    for(let i=0;i<ids.length;i+=450){
+      const batch=writeBatch(db);
+      ids.slice(i,i+450).forEach(id=>batch.delete(doc(db,"orders",id)));
       await batch.commit();
     }
     selectedIds.clear();
-    showMessage(`${ids.length}件の注文を削除しました。`, "success");
-  } catch (error) {
+    showMessage(`${ids.length}件の注文を削除しました。`,"success");
+  }catch(error){
     console.error(error);
     alert("一括削除に失敗しました。一部だけ削除された可能性があります。");
   }
 });
 
-function csvCell(value) {
-  const text = String(value ?? "");
-  return `"${text.replace(/"/g, '""')}"`;
+/* CSV出力 */
+function csvCell(value){
+  const text=String(value??"");
+  return `"${text.replace(/"/g,'""')}"`;
 }
-
-$("csvButton").addEventListener("click", () => {
-  const filtered = getFilteredOrders();
-  if (filtered.length === 0) {
-    alert("出力する注文がありません。");
-    return;
-  }
-
-  const rows = [
-    ["注文番号", "お客様名", "注文内容", "状態", "注文日時"],
-    ...filtered.map(order => [
-      order.orderNumber || "",
-      order.name || "",
-      (order.items || []).map(item => `${item.name} × ${item.quantity}`).join(" / "),
-      order.status || "",
-      formatDate(order.createdAt)
+$("csvButton").addEventListener("click",()=>{
+  const filtered=getFilteredOrders();
+  if(filtered.length===0){alert("出力する注文がありません。");return;}
+  const rows=[
+    ["注文番号","お客様名","注文内容","状態","注文日時"],
+    ...filtered.map(order=>[
+      order.orderNumber||"",order.name||"",
+      (order.items||[]).map(item=>`${item.name} × ${item.quantity}`).join(" / "),
+      order.status||"",formatDate(order.createdAt)
     ])
   ];
-
-  const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `ドリンク注文_${new Date().toISOString().slice(0,10)}.csv`;
+  const csv="\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=`ドリンク注文_${new Date().toISOString().slice(0,10)}.csv`;
   document.body.appendChild(link);
   link.click();
   link.remove();
