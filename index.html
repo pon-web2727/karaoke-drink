@@ -235,7 +235,10 @@ footer{padding:22px 10px;text-align:center;color:#9aa3b2;font-size:10px;letter-s
   <div class="header-inner">
     <div class="header-top">
       <span class="brand">KARAOKE DRINK</span>
-      <a class="admin-link" href="./admin.html">管理画面ログイン →</a>
+      <a class="admin-link" href="./admin.html"
+         onclick="sessionStorage.setItem('karaokeDrinkFromOrderPage','1')">
+        管理画面ログイン →
+      </a>
     </div>
     <h1>DRINK ORDER</h1>
     <p>お好きなドリンクをご注文ください。</p>
@@ -336,16 +339,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 /* 初期メニュー */
-let drinks = [
-  {id:"cola",name:"コーラ",imageUrl:"",visible:true,icon:"🥤"},
-  {id:"orange",name:"オレンジジュース",imageUrl:"",visible:true,icon:"🍊"},
-  {id:"calpis",name:"カルピス",imageUrl:"",visible:true,icon:"🥛"},
-  {id:"mugicha",name:"麦茶",imageUrl:"",visible:true,icon:"🍵"},
-  {id:"green-tea",name:"緑茶",imageUrl:"",visible:true,icon:"🍃"},
-  {id:"water",name:"水",imageUrl:"",visible:true,icon:"💧"},
-  {id:"cider",name:"サイダー",imageUrl:"",visible:true,icon:"🫧"},
-  {id:"coffee",name:"ホットコーヒー",imageUrl:"",visible:true,icon:"☕"}
-];
+let drinks = [];
 
 /* 基本設定 */
 const STORAGE_KEY = "karaokeDrinkRememberedOrdersV1";
@@ -428,6 +422,15 @@ function closeConfirm(){
 function renderMenu(){
   const menuElement = document.getElementById("menu");
   menuElement.replaceChildren();
+
+  if(drinks.length===0){
+    const empty = document.createElement("div");
+    empty.className = "empty-remembered";
+    empty.textContent = "ドリンクメニューはまだ登録されていません。";
+    menuElement.append(empty);
+    updateSummary();
+    return;
+  }
 
   drinks.forEach((drink,index)=>{
     if(drink.visible===false) return;

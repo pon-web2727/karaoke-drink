@@ -39,6 +39,16 @@ main{max-width:1200px;margin:24px auto;padding:0 16px 50px}
 }
 h2{font-size:18px;margin:0 0 15px}
 h3{font-size:15px;margin:0 0 10px}
+.collapsible{padding:0;overflow:hidden}
+.collapsible>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:20px;cursor:pointer;list-style:none;font-weight:750;color:var(--navy)
+}
+.collapsible>summary::-webkit-details-marker{display:none}
+.collapsible>summary::after{content:"＋";font-size:20px;color:var(--purple);flex:none}
+.collapsible[open]>summary::after{content:"−"}
+.collapsible>summary h2{margin:0}
+.collapsible-content{padding:0 20px 20px}
 button,input,select{font:inherit}
 button{
   border:0;border-radius:9px;padding:10px 14px;
@@ -199,6 +209,10 @@ input:focus,select:focus{
       <p>注文状況・販売設定・メニューを管理できます</p>
     </div>
     <div class="top-actions hidden" id="headerActions">
+      <a class="secondary small hidden" id="backToOrderButton" href="./index.html"
+         style="display:inline-block;text-decoration:none;border-radius:9px;padding:7px 10px;font-size:13px;font-weight:600">
+        ← 注文画面に戻る
+      </a>
       <button class="secondary small" id="soundButton">通知音を有効にする</button>
       <button class="secondary small" id="logoutButton">ログアウト</button>
     </div>
@@ -229,8 +243,9 @@ input:focus,select:focus{
     </div>
   </section>
 
-  <section class="panel">
-    <h2>ドリンクメニュー管理</h2>
+  <details class="panel collapsible">
+    <summary><h2>ドリンクメニュー管理</h2></summary>
+    <div class="collapsible-content">
     <div class="menu-note">
       ドリンク名・画像URL・表示状態を設定できます。<br>
       画像はGitHubのimagesフォルダなどに保存し、その画像URLを登録してください。<br>
@@ -249,10 +264,12 @@ input:focus,select:focus{
     </div>
     <p id="menuMessage" class="muted"></p>
     <button class="green" id="saveMenuButton">メニュー設定を保存</button>
-  </section>
+    </div>
+  </details>
 
-  <section class="panel">
-    <h2>注文受付・販売設定</h2>
+  <details class="panel collapsible">
+    <summary><h2>注文受付・販売設定</h2></summary>
+    <div class="collapsible-content">
     <div class="settings-grid">
       <div class="setting-box">
         <h3>注文受付</h3>
@@ -271,7 +288,8 @@ input:focus,select:focus{
       </div>
     </div>
     <p id="settingsMessage" class="muted"></p>
-  </section>
+    </div>
+  </details>
 
   <section class="panel">
     <h2>ドリンク別 注文数</h2>
@@ -333,16 +351,8 @@ const ADMIN_UIDS=[
   "T4XG1BS0J7fLo8sR2kLTQMSlJ9w2"
 ];
 
-const DEFAULT_MENU=[
-  {id:"cola",name:"コーラ",imageUrl:"",visible:true},
-  {id:"orange",name:"オレンジジュース",imageUrl:"",visible:true},
-  {id:"calpis",name:"カルピス",imageUrl:"",visible:true},
-  {id:"mugicha",name:"麦茶",imageUrl:"",visible:true},
-  {id:"green-tea",name:"緑茶",imageUrl:"",visible:true},
-  {id:"water",name:"水",imageUrl:"",visible:true},
-  {id:"cider",name:"サイダー",imageUrl:"",visible:true},
-  {id:"coffee",name:"ホットコーヒー",imageUrl:"",visible:true}
-];
+/* 初期状態は空メニュー。管理画面から登録した商品だけを表示します。 */
+const DEFAULT_MENU=[];
 
 const LEGACY_NAMES={
   "コーラ":"コーラ 🥤",
@@ -359,6 +369,13 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
+
+/* 注文画面から移動してきた場合だけ戻るボタンを表示 */
+const cameFromOrderPage=sessionStorage.getItem("karaokeDrinkFromOrderPage")==="1";
+sessionStorage.removeItem("karaokeDrinkFromOrderPage");
+if(cameFromOrderPage){
+  $("backToOrderButton").classList.remove("hidden");
+}
 
 let orders=[];
 let menu=DEFAULT_MENU.map(item=>({...item}));
@@ -396,7 +413,7 @@ function makeId(){
   return "drink-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
 }
 function normalizeMenu(value){
-  if(!Array.isArray(value))return DEFAULT_MENU.map(item=>({...item}));
+  if(!Array.isArray(value))return [];
   return value.filter(item=>item&&typeof item.name==="string").map((item,index)=>({
     id:String(item.id||makeId()),
     name:String(item.name).slice(0,30),
@@ -520,7 +537,7 @@ function startSettingsListener(){
       menu=normalizeMenu(data.menu);
     }else{
       settings={acceptingOrders:true,soldOut:[]};
-      menu=DEFAULT_MENU.map(item=>({...item}));
+      menu=[];
     }
     renderSettings();
     renderMenu();
