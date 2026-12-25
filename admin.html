@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -174,6 +173,13 @@ input:focus,select:focus{
 .menu-actions{
   display:flex;gap:7px;flex-wrap:wrap;margin-top:8px
 }
+.menu-actions button{white-space:nowrap}
+.menu-order-actions{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:8px
+}
+.menu-order-actions button{
+  background:#edf0f6;color:var(--text);padding:7px 10px;font-size:12px
+}
 .menu-visible{
   display:flex;align-items:center;gap:7px;font-size:13px;margin-top:5px
 }
@@ -245,26 +251,34 @@ input:focus,select:focus{
 
   <details class="panel collapsible">
     <summary><h2>ドリンクメニュー管理</h2></summary>
+
     <div class="collapsible-content">
-    <div class="menu-note">
-      ドリンク名・画像URL・表示状態を設定できます。<br>
-      画像はGitHubのimagesフォルダなどに保存し、その画像URLを登録してください。<br>
-      画像URLの例：<code>https://pon-web2727.github.io/karaoke-drink/images/cola.jpg</code>
+      <div class="menu-note">
+        ドリンク名・画像URL・表示状態を設定できます。上下ボタンで表示順も変更できます。<br>
+        画像はGitHubのimagesフォルダなどに保存し、その画像URLを登録してください。<br>
+        画像URLの例：
+        <code>https://pon-web2727.github.io/karaoke-drink/images/cola.jpg</code>
+      </div>
+
+      <!-- ドリンク一覧 -->
+      <div id="menuEditor" class="menu-editor"></div>
+
+      <!-- 新しいドリンクの追加 -->
+      <div class="add-menu-form">
+        <input id="newDrinkName" type="text" maxlength="30"
+          placeholder="新しいドリンク名">
+        <input id="newDrinkImage" type="url"
+          placeholder="画像URL（任意）">
+        <button class="purple" id="addDrinkButton">＋ 追加</button>
+      </div>
+
+      <p id="menuMessage" class="muted"></p>
+
+      <button class="green" id="saveMenuButton">
+        メニュー設定を保存
+      </button>
     </div>
 
-    <div id="menuEditor" class="menu-editor">
-      <div class="empty">メニューを読み込んでいます...</div>
-    </div>
-
-    <h3 style="margin-top:22px">新しいドリンクを追加</h3>
-    <div class="add-menu-form">
-      <input id="newDrinkName" type="text" maxlength="30" placeholder="ドリンク名">
-      <input id="newDrinkImage" type="url" placeholder="画像URL（省略可）">
-      <button class="purple" id="addDrinkButton">追加する</button>
-    </div>
-    <p id="menuMessage" class="muted"></p>
-    <button class="green" id="saveMenuButton">メニュー設定を保存</button>
-    </div>
   </details>
 
   <details class="panel collapsible">
@@ -499,6 +513,7 @@ onAuthStateChanged(auth,user=>{
     signOut(auth);
     return;
   }
+
   $("loginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   $("headerActions").classList.remove("hidden");
@@ -560,6 +575,17 @@ function renderStats(){
   $("doneCount").textContent=orders.filter(o=>o.status==="提供済み").length;
 }
 
+/* ドリンクメニューの上下移動ボタン状態を更新 */
+function updateMenuMoveButtons(){
+  const cards=[...$("menuEditor").querySelectorAll(".menu-card")];
+  cards.forEach((card,index)=>{
+    const up=card.querySelector(".move-menu-up");
+    const down=card.querySelector(".move-menu-down");
+    if(up)up.disabled=index===0;
+    if(down)down.disabled=index===cards.length-1;
+  });
+}
+
 /* ドリンクメニュー */
 function renderMenu(){
   const editor=$("menuEditor");
@@ -568,7 +594,7 @@ function renderMenu(){
     return;
   }
 
-  editor.innerHTML=menu.map(item=>{
+  editor.innerHTML=menu.map((item,index)=>{
     const image=safeImageUrl(item.imageUrl);
     const imageHTML=image
       ?`<img class="menu-image" src="${escapeHTML(image)}" alt="" onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>画像を表示<br>できません</div>'">`
@@ -586,6 +612,10 @@ function renderMenu(){
             <input type="checkbox" class="menu-visible-check" ${item.visible?"checked":""}>
             注文画面に表示する
           </label>
+          <div class="menu-order-actions">
+            <button type="button" class="move-menu-up" ${index===0?"disabled":""}>↑ 上へ</button>
+            <button type="button" class="move-menu-down" ${index===menu.length-1?"disabled":""}>↓ 下へ</button>
+          </div>
           <div class="menu-actions">
             <button class="secondary small preview-image">画像確認</button>
             <button class="red small remove-menu">削除</button>
@@ -594,6 +624,28 @@ function renderMenu(){
       </div>
     `;
   }).join("");
+
+  updateMenuMoveButtons();
+
+  /* 1つ上へ移動 */
+  editor.querySelectorAll(".move-menu-up").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const card=button.closest(".menu-card");
+      const previous=card.previousElementSibling;
+      if(previous)editor.insertBefore(card,previous);
+      updateMenuMoveButtons();
+    });
+  });
+
+  /* 1つ下へ移動 */
+  editor.querySelectorAll(".move-menu-down").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const card=button.closest(".menu-card");
+      const next=card.nextElementSibling;
+      if(next)editor.insertBefore(next,card);
+      updateMenuMoveButtons();
+    });
+  });
 
   editor.querySelectorAll(".preview-image").forEach(button=>{
     button.addEventListener("click",()=>{
@@ -748,7 +800,7 @@ function renderOrders(){
       `${escapeHTML(item.name)} × ${Number(item.quantity)||0}`
     ).join("<br>");
     const status=["未対応","準備中","提供済み"].includes(order.status)?order.status:"未対応";
-    return `
+        return `
       <article class="order-card">
         <div class="order-card-top">
           <label style="display:flex;gap:8px;align-items:center">
